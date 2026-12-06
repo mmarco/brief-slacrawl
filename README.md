@@ -1,14 +1,44 @@
-# slacrawl source snapshots
+# slacrawl for Brief
 
-These local snapshots contain the Brief-maintained slacrawl source for the 2 pinned platforms. Each `source/` folder contains the upstream MIT `LICENSE`. The folders contain no Git history or executable release assets.
+This repository contains the version of the Slack CLI that [Brief](https://github.com/mmarco/brief) uses. The [Brief helper lock](https://github.com/mmarco/brief/blob/main/slacrawl.lock.json) pins a separate release for each platform. From a Brief checkout, run `npm run install:slacrawl` to download and verify the helper automatically. For a manual download, use the commands for your platform in an empty directory. Both releases are public.
 
-| Platform | Source | Exact pin |
+## macOS
+
+Download the universal binary archive and its checksum from [brief-v0.2.9](https://github.com/mmarco/brief-slacrawl/releases/tag/brief-v0.2.9). Continue when `shasum` reports `OK` for the archive.
+
+```sh
+release='https://github.com/mmarco/brief-slacrawl/releases/download/brief-v0.2.9'
+archive='slacrawl_0.2.9-brief_universal_darwin_all.tar.gz'
+curl -fL -o "$archive" "$release/$archive" &&
+  curl -fL -o checksums.txt "$release/checksums.txt" &&
+  shasum -a 256 -c checksums.txt
+```
+
+## Windows ARM64
+
+Use PowerShell to download the files from [brief-v0.2.6-windows-arm64-0dc27f48](https://github.com/mmarco/brief-slacrawl/releases/tag/brief-v0.2.6-windows-arm64-0dc27f48) and check each one against `SHA256SUMS`. The ZIP contains the Windows binary. The release also includes the original build record, `checksums-windows-arm64.txt`.
+
+```powershell
+$release = 'https://github.com/mmarco/brief-slacrawl/releases/download/brief-v0.2.6-windows-arm64-0dc27f48'
+$files = @(
+    'slacrawl_0.2.6-brief_windows_arm64_0dc27f48.zip'
+    'checksums-windows-arm64.txt'
+)
+Invoke-WebRequest -UseBasicParsing "$release/SHA256SUMS" -OutFile SHA256SUMS -ErrorAction Stop
+$manifest = Get-Content -LiteralPath SHA256SUMS -ErrorAction Stop
+foreach ($file in $files) {
+    Invoke-WebRequest -UseBasicParsing "$release/$file" -OutFile $file -ErrorAction Stop
+    $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($manifest -notcontains "$hash  $file") { throw "Checksum mismatch for $file" }
+    Write-Output "Verified $file"
+}
+```
+
+## Source and build records
+
+| Platform | Source used by Brief | Build records |
 | --- | --- | --- |
-| macOS | `macos/source/` | `brief-v0.2.9`, commit `08151e63aff1fa496d1d1d15394377aae14c942d` |
-| Windows ARM64 | `windows-arm64/source/` | `brief-v0.2.6-windows-arm64-0dc27f48`, base commit `c375da3b112c363926398d50ce485e506c829632`, plus the pinned patch |
+| macOS | [Source tree](macos/source/) at `08151e63aff1fa496d1d1d15394377aae14c942d` | [Helper lock and release checksum](macos/provenance/) |
+| Windows ARM64 | [Patched source tree](windows-arm64/source/) based on `c375da3b112c363926398d50ce485e506c829632` | [Base source manifest, patch and build lock](windows-arm64/provenance/) · [Rebuild instructions](windows-arm64/provenance/REPRODUCE-windows-arm64.md) |
 
-The Windows `source/` folder contains the patched build input. The source manifest in `windows-arm64/provenance/` describes the base Git tree. The patch and build lock describe the change from that tree. The Windows provenance folder also contains the release build instructions, toolchain lock, and checksum record.
-
-The macOS provenance folder contains Brief's helper lock and the release checksum record. The source folder matches the pinned release tag's Git tree. The release archive hash matches the helper lock. This snapshot does not claim a local rebuild of the macOS executable.
-
-For the macOS pin, read `macos/provenance/slacrawl.lock.json` and `macos/provenance/checksums.txt`. For the Windows ARM64 pin, read `windows-arm64/provenance/slacrawl.source.lock.json`, `slacrawl.build.lock.json`, `slacrawl-win32-arm64.patch`, and `REPRODUCE-windows-arm64.md` in that folder. Keep this snapshot local until the full review approves a destination.
+Both source trees include the upstream MIT license. [macOS license](macos/source/LICENSE) · [Windows license](windows-arm64/source/LICENSE)

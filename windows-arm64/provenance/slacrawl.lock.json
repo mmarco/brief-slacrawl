@@ -1,0 +1,37 @@
+{
+  "_comment": "Pinned slacrawl helper for the Slack source (add-slack-source, D115): Brief's own fork, https://github.com/mmarco/slacrawl (private, branch `brief`), of openclaw/slacrawl. The fork's release workflow builds an ad-hoc-signed universal binary, so there is no teamId and the sha256 is the only trust anchor; a linked worktree downloads instead of reusing the main checkout's copy. The repository is private, so scripts/install-helper.cjs downloads through the authenticated `gh` CLI (`githubRelease`). slacrawl needs no macOS privacy (TCC) grant, so it is NOT embedded in the dev bundle (D90 pattern): the dev build runs resources/slacrawl/slacrawl and packaged builds copy it through electron-builder extraResources.",
+  "_upgrade": "Tag brief-vX.Y.Z in the fork, wait for its Brief release workflow, copy the digest from the release's checksums.txt, update version, githubRelease.tag, githubRelease.asset and sha256 together, then `npm run install:slacrawl`, re-capture the store schema with `node scripts/capture-slacrawl-schema.mjs`, update SLACRAWL_SCHEMA_VERSION / SLACK_EXT_VERSION in src/connectors/slack/schema.ts, and re-check SLACRAWL_COMMANDS in src/connectors/slack/slacrawl-client.ts against `slacrawl brief`.",
+  "name": "slacrawl",
+  "version": "brief-v0.2.9",
+  "url": "https://github.com/mmarco/slacrawl/releases/download/brief-v0.2.9/slacrawl_0.2.9-brief_universal_darwin_all.tar.gz",
+  "githubRelease": {
+    "repo": "mmarco/slacrawl",
+    "tag": "brief-v0.2.9",
+    "asset": "slacrawl_0.2.9-brief_universal_darwin_all.tar.gz"
+  },
+  "sha256": "41c85a3b06fd67e6a784bff340dd121f2d488f74515f4b7a36e7788731cb616d",
+  "platform": "darwin",
+  "archive": "tar.gz",
+  "binaryRelativePath": "slacrawl",
+  "skipEnv": "BRIEF_SKIP_SLACRAWL_INSTALL",
+  "artifacts": {
+    "win32-arm64": {
+      "target": "win32-arm64",
+      "binaryRelativePath": "slacrawl.exe",
+      "sourceCommit": "c375da3b112c363926398d50ce485e506c829632",
+      "patchSha256": "0dc27f488a8f25f339f5e595ed98bc1fc243f110ff3d7f4d7384048822e1aa50",
+      "executableSha256": "6f4f366d56a3bb1fdfe8717180eace0ce98613754fb9792a03104ccf2a3b3290",
+      "sourceBuild": "resources/windows-helpers/slacrawl.build.lock.json",
+      "distribution": "private-github-release",
+      "archive": "zip",
+      "archiveSha256": "de7527f0838f71593af284ee38e1e042ba3a30f219ed2e7e23c067b6f674745b",
+      "cacheRelativeArchivePath": "cache/helpers/slacrawl/6f4f366d56a3bb1fdfe8717180eace0ce98613754fb9792a03104ccf2a3b3290/win32-arm64/slacrawl_0.2.6-brief_windows_arm64_0dc27f48.zip",
+      "url": "https://github.com/mmarco/slacrawl/releases/download/brief-v0.2.6-windows-arm64-0dc27f48/slacrawl_0.2.6-brief_windows_arm64_0dc27f48.zip",
+      "githubRelease": {
+        "repo": "mmarco/slacrawl",
+        "tag": "brief-v0.2.6-windows-arm64-0dc27f48",
+        "asset": "slacrawl_0.2.6-brief_windows_arm64_0dc27f48.zip"
+      }
+    }
+  }
+}

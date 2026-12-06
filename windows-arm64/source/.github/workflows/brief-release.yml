@@ -1,0 +1,32 @@
+name: Brief release
+
+# Builds the universal macOS binary Brief pins in slacrawl.lock.json.
+# Ad-hoc signed (no Developer ID); Brief verifies it by sha256 only.
+on:
+  push:
+    tags:
+      - 'brief-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Test
+        run: make test
+      - name: Build universal binary
+        run: scripts/brief-release.sh "${GITHUB_REF_NAME}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/brief/*.tar.gz dist/brief/checksums.txt --title "${GITHUB_REF_NAME}" --notes "Brief build of slacrawl. Ad-hoc signed; verify by sha256."

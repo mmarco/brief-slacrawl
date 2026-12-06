@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "target": "win32-arm64",
+  "repository": "mmarco/slacrawl",
+  "sourceCommit": "c375da3b112c363926398d50ce485e506c829632",
+  "sourceTree": "b9a2a453a371d83588369f59b182b04358f7b8e4",
+  "sourceManifest": "resources/windows-helpers/slacrawl.source.lock.json",
+  "patch": {
+    "path": "resources/windows-helpers/slacrawl-win32-arm64.patch",
+    "sha256": "0dc27f488a8f25f339f5e595ed98bc1fc243f110ff3d7f4d7384048822e1aa50"
+  },
+  "toolchainLock": "resources/windows-helper-toolchain.lock.json",
+  "goRelativePath": "tools/go/1.27.3/go/bin/go.exe",
+  "cgoEnabled": false,
+  "buildTags": [],
+  "module": "./cmd/slacrawl",
+  "binaryRelativePath": "slacrawl.exe",
+  "version": "0.2.6-brief",
+  "ldflags": "-s -w -X github.com/openclaw/slacrawl/internal/cli.version=0.2.6-brief",
+  "executableSha256": "6f4f366d56a3bb1fdfe8717180eace0ce98613754fb9792a03104ccf2a3b3290",
+  "distribution": "private-github-release",
+  "publication": {
+    "status": "published-prerelease",
+    "url": "https://github.com/mmarco/slacrawl/releases/tag/brief-v0.2.6-windows-arm64-0dc27f48",
+    "releaseId": 419065426,
+    "publishedAt": "2026-10-21T02:07:04Z",
+    "archiveSha256": "de7527f0838f71593af284ee38e1e042ba3a30f219ed2e7e23c067b6f674745b",
+    "releaseBuildReceiptSha256": "715b2e5366cbffead532e9426b81b6a68b343ca6147282967ab30abf6ff5da60",
+    "note": "The attached build receipt is the unchanged prepublication build record; this lock adds verified hosting metadata. SHA-256 pins are the trust anchor; assets must never be replaced."
+  },
+  "patchedFiles": [
+    {
+      "path": "internal/brief/files.go",
+      "size": 3245,
+      "sha": "ef87aa90e94b0483ca7ec3bd60c6501c1c7713c9"
+    },
+    {
+      "path": "internal/brief/transport.go",
+      "size": 7954,
+      "sha": "b9df67253fed4005ecefd1e348eafa96e67fa84b"
+    },
+    {
+      "path": "internal/brief/transport_test.go",
+      "size": 7099,
+      "sha": "0c42501bfb7cbf063dab10ff9488248efab29831"
+    },
+    {
+      "path": "internal/cli/export.go",
+      "size": 8936,
+      "sha": "8cde591127ca9d57843e798e73d1c82a266bf39c"
+    },
+    {
+      "path": "internal/cli/export_test.go",
+      "size": 18694,
+      "sha": "49735cd4990a3df30fee0897849babe97a96ba74"
+    },
+    {
+      "path": "internal/cli/share_export_admission_test.go",
+      "size": 9358,
+      "sha": "255636b9789cd9f7cba07a2d8e4a72c32cb77676"
+    },
+    {
+      "path": "internal/config/config_test.go",
+      "size": 10748,
+      "sha": "3ef03993dda2494e9693e88b7bf911f63c21c46f"
+    },
+    {
+      "path": "internal/fsutil/private_other.go",
+      "size": 266,
+      "sha": "8221f0ec9d7d0900b38f2e209853eccac372b3ce"
+    },
+    {
+      "path": "internal/fsutil/private_windows.go",
+      "size": 3048,
+      "sha": "1713a04aee7b15fe08720428fd8ce25be47278d6"
+    },
+    {
+      "path": "internal/importer/admission_test.go",
+      "size": 15972,
+      "sha": "1261bc9fd7713c651943d10cacdf1fd9224c69a7"
+    },
+    {
+      "path": "internal/importer/files.go",
+      "size": 7171,
+      "sha": "450f8050d0a617ca209ccc55d67237b8e73fc9df"
+    },
+    {
+      "path": "internal/importer/file_identity_open_other.go",
+      "size": 168,
+      "sha": "01a9390212e50c9bb5ba8d4d4902125d011ba7ee"
+    },
+    {
+      "path": "internal/importer/file_identity_other.go",
+      "size": 165,
+      "sha": "b34b91e5787c7df13c3c1ee31a3069b804dcf3a7"
+    },
+    {
+      "path": "internal/importer/file_identity_windows.go",
+      "size": 689,
+      "sha": "d2d3b5553413da1c723957316d4229cb12840820"
+    },
+    {
+      "path": "internal/importer/rootfs_other.go",
+      "size": 126,
+      "sha": "1ebd1b06363fa52224802541a33691571ab8ec60"
+    },
+    {
+      "path": "internal/importer/rootfs_windows.go",
+      "size": 2054,
+      "sha": "34965fee829b99890d8ab607784333b667dc31e1"
+    },
+    {
+      "path": "internal/importer/rootfs_windows_test.go",
+      "size": 1120,
+      "sha": "16268a169e220cef62c15b6aa6dc859c7b87d476"
+    },
+    {
+      "path": "internal/importer/slackexport.go",
+      "size": 5649,
+      "sha": "3c4051239997dfc367167cad95ce86d4b6bd90bd"
+    },
+    {
+      "path": "internal/importer/slackexport_test.go",
+      "size": 10515,
+      "sha": "997c78ee64d7e5586bf6155db88445b8bec3ecd0"
+    },
+    {
+      "path": "internal/mcpclient/client_test.go",
+      "size": 9343,
+      "sha": "9ec249c6cc031917e6abe6646607fe8f60ec905c"
+    },
+    {
+      "path": "internal/media/cache.go",
+      "size": 13129,
+      "sha": "1cb00cf153b91445792c7ac0a9823b96c04a7a0e"
+    },
+    {
+      "path": "internal/media/cache_test.go",
+      "size": 9082,
+      "sha": "1b4a7439a477df0559604019a8eefb70a125652e"
+    },
+    {
+      "path": "internal/share/projection.go",
+      "size": 20243,
+      "sha": "6cc57ce4fab50ed92dea3cf468c84da13d914e6d"
+    },
+    {
+      "path": "internal/share/projection_test.go",
+      "size": 29584,
+      "sha": "dbaad5555ff3bc49d1a310c6dcdc379d091e4c36"
+    },
+    {
+      "path": "internal/share/selection_test.go",
+      "size": 24867,
+      "sha": "eab5a58c18f6ed6de332ae2082097496aee50662"
+    },
+    {
+      "path": "internal/slackdesktop/redux_decode_test.go",
+      "size": 16000,
+      "sha": "49fee5b7a4639adbafc6d6552dbae22a63d75934"
+    },
+    {
+      "path": "internal/testdata/testsupport/link_other.go",
+      "size": 173,
+      "sha": "1638c83b1557ae8bbdee2576cd61ff975806eacf"
+    },
+    {
+      "path": "internal/testdata/testsupport/link_windows.go",
+      "size": 1078,
+      "sha": "60e73a703bb8646e503e5ecd14c23684b83eafc1"
+    },
+    {
+      "path": "internal/testdata/testsupport/private_other.go",
+      "size": 276,
+      "sha": "757cefd762dd6e0a4bbcd9548655a01f1e580a94"
+    },
+    {
+      "path": "internal/testdata/testsupport/private_windows.go",
+      "size": 1222,
+      "sha": "f4b8e90628e23c23e767b6e79a051e0b4fdd96c2"
+    },
+    {
+      "path": "internal/testdata/testsupport/unreadable_other.go",
+      "size": 237,
+      "sha": "d37f39bc43d15b8f5fabdef226e1eb3630b54444"
+    },
+    {
+      "path": "internal/testdata/testsupport/unreadable_windows.go",
+      "size": 1744,
+      "sha": "f014049e32e3385d6e2dd4de1463a7b01933c089"
+    }
+  ]
+}

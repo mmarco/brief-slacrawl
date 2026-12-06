@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "target": "win32-arm64",
+  "go": {
+    "version": "go1.27.3",
+    "url": "https://go.dev/dl/go1.27.3.windows-arm64.zip",
+    "sha256": "c507872ff21f8a7cd3c1c217b059c6f7271a4a9d8e692810ef9dd3e1f601197c",
+    "size": 75113075,
+    "host": "win32-arm64",
+    "source": "https://go.dev/dl/?mode=json&include=all"
+  },
+  "compiler": {
+    "version": "20261006",
+    "source": "https://github.com/mstorsjo/llvm-mingw/releases/tag/20261006",
+    "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20261006/llvm-mingw-20261006-ucrt-aarch64.zip",
+    "sha256": "9a835d5179c9f3a5a783c11a7f14062a249b4765dd11add64a66786864e82ab2",
+    "size": 185727081,
+    "host": "win32-arm64",
+    "runtime": "ucrt"
+  },
+  "verifiedExecutables": {
+    "go": {
+      "arch": "arm64",
+      "sha256": "5ca12f45abffda7f36d860be74022617a03a16aecf6ceeb65e925ef528209eb0"
+    },
+    "cc": {
+      "arch": "arm64",
+      "sha256": "b9d8bae85fff7df611c1ef2f9ad293f42b4b85e1802cc06d39d411ce1582e0cc"
+    },
+    "cxx": {
+      "arch": "arm64",
+      "sha256": "b9d8bae85fff7df611c1ef2f9ad293f42b4b85e1802cc06d39d411ce1582e0cc"
+    },
+    "probe": {
+      "arch": "arm64",
+      "sha256": "fb73b5899907835cea05dc33bcd5593a4d19087e35290fb8f994e5ff91873fe7"
+    }
+  },
+  "build": {
+    "goos": "windows",
+    "goarch": "arm64",
+    "goarm64": "v8.0",
+    "cgoEnabled": 1,
+    "tags": [
+      "sqlite_fts5"
+    ],
+    "flags": [
+      "-trimpath",
+      "-buildvcs=false"
+    ],
+    "cgoCflags": "-Wno-error=missing-braces",
+    "version": "0.19.0-brief.5",
+    "releaseLinkerSetting": "wacli-release-linker-version=[0.19.0-brief.5]",
+    "linkMode": "external",
+    "externalLinkerFlags": [
+      "-Wl,--no-insert-timestamp"
+    ]
+  },
+  "scope": "Windows native CGO input; source minimum Go1.27.1 is retained. Explicit external linking passed all1365 FTS helper tests; final app gates remain separate."
+}

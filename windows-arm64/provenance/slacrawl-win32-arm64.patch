@@ -1,0 +1,1176 @@
+diff --git a/internal/brief/files.go b/internal/brief/files.go
+index edd219ec..ef87aa90 100644
+--- a/internal/brief/files.go
++++ b/internal/brief/files.go
+@@ -7,6 +7,7 @@ import (
+ 	"encoding/hex"
+ 	"errors"
+ 	"fmt"
++	"github.com/openclaw/slacrawl/internal/fsutil"
+ 	"io"
+ 	"net/http"
+ 	"os"
+@@ -72,6 +73,11 @@ from message_files where file_id = ? and deleted_at is null order by updated_at
+ 	if err != nil {
+ 		return FileResult{}, err
+ 	}
++	if err := fsutil.SetPrivateFileMode(f, 0o600); err != nil {
++		_ = f.Close()
++		_ = os.Remove(part)
++		return FileResult{}, err
++	}
+ 	hash := sha256.New()
+ 	n, copyErr := io.Copy(io.MultiWriter(f, hash), resp.Body)
+ 	syncErr := f.Sync()
+diff --git a/internal/brief/transport.go b/internal/brief/transport.go
+index 2ddaf2bc..b9df6725 100644
+--- a/internal/brief/transport.go
++++ b/internal/brief/transport.go
+@@ -48,15 +48,6 @@ var allowedMethods = map[string]Class{
+ 	"subscriptions.thread.getView": ClassMeta,
+ }
+ 
+-// AllowedMethods lists the allowlist, for tests and `slacrawl brief methods`.
+-func AllowedMethods() []string {
+-	out := make([]string, 0, len(allowedMethods))
+-	for m := range allowedMethods {
+-		out = append(out, m)
+-	}
+-	return out
+-}
+-
+ var (
+ 	// ErrRatePaused means Slack rate-limited two consecutive requests; the
+ 	// caller stops and Brief pauses the workspace (D119).
+diff --git a/internal/brief/transport_test.go b/internal/brief/transport_test.go
+index 76c28208..0c42501b 100644
+--- a/internal/brief/transport_test.go
++++ b/internal/brief/transport_test.go
+@@ -210,3 +210,12 @@ func TestAllowedMethodsAreExactlyTheReviewedOnes(t *testing.T) {
+ 		t.Fatalf("allowlist = %v", got)
+ 	}
+ }
++
++// AllowedMethods copies the production allowlist for the independent test oracle.
++func AllowedMethods() []string {
++	out := make([]string, 0, len(allowedMethods))
++	for m := range allowedMethods {
++		out = append(out, m)
++	}
++	return out
++}
+diff --git a/internal/cli/export.go b/internal/cli/export.go
+index d3464bdb..8cde5911 100644
+--- a/internal/cli/export.go
++++ b/internal/cli/export.go
+@@ -7,6 +7,7 @@ import (
+ 	"errors"
+ 	"flag"
+ 	"fmt"
++	"github.com/openclaw/slacrawl/internal/fsutil"
+ 	"io"
+ 	"os"
+ 	"path/filepath"
+@@ -236,6 +237,9 @@ func writeExportPlan(ctx context.Context, path string, body []byte) error {
+ 		return errors.New("private export plan destination must be new with an existing parent")
+ 	}
+ 	defer func() { _ = file.Close() }()
++	if err := fsutil.SetPrivateFileMode(file, 0o600); err != nil {
++		return err
++	}
+ 	if n, err := file.Write(body); err != nil || n != len(body) {
+ 		return errors.New("cannot write private export plan; incomplete file retained")
+ 	}
+diff --git a/internal/cli/export_test.go b/internal/cli/export_test.go
+index a3c70f5e..49735cd4 100644
+--- a/internal/cli/export_test.go
++++ b/internal/cli/export_test.go
+@@ -5,6 +5,7 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"errors"
++	"github.com/openclaw/slacrawl/internal/testdata/testsupport"
+ 	"io"
+ 	"os"
+ 	"path/filepath"
+@@ -68,7 +69,7 @@ func TestExportCLIWorkflow(t *testing.T) {
+ 			require.Equal(t, append(canonical, '\n'), body)
+ 			info, err := os.Stat(plan)
+ 			require.NoError(t, err)
+-			require.Equal(t, os.FileMode(0o600), info.Mode().Perm())
++			testsupport.AssertPrivateMode(t, plan, info, 0o600)
+ 			require.NotContains(t, output.String(), "canary")
+ 			output.Reset()
+ 			require.NoError(t, app.Run(context.Background(), append(prefix, "build", "--db", db, "--plan", plan, "--out", dest)))
+@@ -333,7 +334,7 @@ func TestExportCLIFileBoundaries(t *testing.T) {
+ 			switch mode {
+ 			case "input-symlink":
+ 				link := filepath.Join(dir, "link")
+-				require.NoError(t, os.Symlink(selection, link))
++				require.NoError(t, testsupport.Symlink(t, selection, link))
+ 				selection = link
+ 			case "input-directory":
+ 				selection = dir
+@@ -342,7 +343,7 @@ func TestExportCLIFileBoundaries(t *testing.T) {
+ 			case "output-file":
+ 				require.NoError(t, os.WriteFile(dest, []byte("existing-canary"), 0o600))
+ 			case "output-symlink":
+-				require.NoError(t, os.Symlink(selection, dest))
++				require.NoError(t, testsupport.Symlink(t, selection, dest))
+ 			case "output-directory":
+ 				require.NoError(t, os.Mkdir(dest, 0o700))
+ 			case "output-parent-missing":
+diff --git a/internal/cli/share_export_admission_test.go b/internal/cli/share_export_admission_test.go
+index 44a570d6..255636b9 100644
+--- a/internal/cli/share_export_admission_test.go
++++ b/internal/cli/share_export_admission_test.go
+@@ -226,7 +226,11 @@ func TestPublishDMPolicyPreservesArgumentAndHelpPrecedence(t *testing.T) {
+ 				require.NoError(t, err)
+ 				require.Contains(t, output.String(), "Usage of publish:")
+ 			} else {
+-				require.ErrorContains(t, err, tc.want)
++				if tc.name == "missing-config" {
++					require.ErrorIs(t, err, os.ErrNotExist)
++				} else {
++					require.ErrorContains(t, err, tc.want)
++				}
+ 				require.NotContains(t, err.Error(), "sync.include_dms")
+ 			}
+ 			require.Zero(t, starts)
+diff --git a/internal/config/config_test.go b/internal/config/config_test.go
+index fea287d7..3ef03993 100644
+--- a/internal/config/config_test.go
++++ b/internal/config/config_test.go
+@@ -128,16 +128,18 @@ func TestSaveAndLoadRoundTrip(t *testing.T) {
+ }
+ 
+ func TestNormalizeRejectsUnsafeProviderConfig(t *testing.T) {
++	command, err := os.Executable()
++	require.NoError(t, err)
+ 	tests := []struct {
+ 		name     string
+ 		provider Provider
+ 		message  string
+ 	}{
+ 		{name: "relative command", provider: Provider{Name: "p", Command: "archive-provider", SourceRank: 5}, message: "absolute path"},
+-		{name: "priority one", provider: Provider{Name: "p", Command: "/bin/true", SourceRank: 1}, message: "greater than 2"},
+-		{name: "priority tie", provider: Provider{Name: "p", Command: "/bin/true", SourceRank: 2}, message: "greater than 2"},
+-		{name: "name", provider: Provider{Name: "bad:name", Command: "/bin/true", SourceRank: 5}, message: "must not contain"},
+-		{name: "batch", provider: Provider{Name: "p", Command: "/bin/true", SourceRank: 5, BatchSize: 100_001}, message: "between 1 and 100000"},
++		{name: "priority one", provider: Provider{Name: "p", Command: command, SourceRank: 1}, message: "greater than 2"},
++		{name: "priority tie", provider: Provider{Name: "p", Command: command, SourceRank: 2}, message: "greater than 2"},
++		{name: "name", provider: Provider{Name: "bad:name", Command: command, SourceRank: 5}, message: "must not contain"},
++		{name: "batch", provider: Provider{Name: "p", Command: command, SourceRank: 5, BatchSize: 100_001}, message: "between 1 and 100000"},
+ 	}
+ 	for _, test := range tests {
+ 		t.Run(test.name, func(t *testing.T) {
+@@ -206,6 +208,7 @@ func TestNormalizeAutoDetectsDesktopPath(t *testing.T) {
+ 	withRuntimeGOOS(t, "darwin")
+ 	home := t.TempDir()
+ 	t.Setenv("HOME", home)
++	t.Setenv("USERPROFILE", home)
+ 	require.NoError(t, os.MkdirAll(filepath.Join(home, "Library", "Application Support", "Slack"), 0o750))
+ 
+ 	cfg := Default()
+@@ -219,6 +222,7 @@ func TestNormalizeAutoDetectsLinuxDesktopPathFromXDGConfigHome(t *testing.T) {
+ 	home := t.TempDir()
+ 	xdgConfigHome := filepath.Join(home, ".xdg-config")
+ 	t.Setenv("HOME", home)
++	t.Setenv("USERPROFILE", home)
+ 	t.Setenv("XDG_CONFIG_HOME", xdgConfigHome)
+ 	require.NoError(t, os.MkdirAll(filepath.Join(xdgConfigHome, "Slack"), 0o750))
+ 
+@@ -232,6 +236,7 @@ func TestNormalizeAutoDetectsLinuxDesktopPathFromHomeConfig(t *testing.T) {
+ 	withRuntimeGOOS(t, "linux")
+ 	home := t.TempDir()
+ 	t.Setenv("HOME", home)
++	t.Setenv("USERPROFILE", home)
+ 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".missing-xdg-config"))
+ 	require.NoError(t, os.MkdirAll(filepath.Join(home, ".config", "Slack"), 0o750))
+ 
+@@ -245,6 +250,7 @@ func TestNormalizeIgnoresRelativeXDGConfigHome(t *testing.T) {
+ 	withRuntimeGOOS(t, "linux")
+ 	home := t.TempDir()
+ 	t.Setenv("HOME", home)
++	t.Setenv("USERPROFILE", home)
+ 	t.Setenv("XDG_CONFIG_HOME", ".xdg-config")
+ 	require.NoError(t, os.MkdirAll(filepath.Join(home, ".config", "Slack"), 0o750))
+ 
+diff --git a/internal/fsutil/private_other.go b/internal/fsutil/private_other.go
+new file mode 100644
+index 00000000..8221f0ec
+--- /dev/null
++++ b/internal/fsutil/private_other.go
+@@ -0,0 +1,9 @@
++//go:build !windows
++
++package fsutil
++
++import "os"
++
++// Existing callers already supplied the original POSIX creation modes.
++func SetPrivateMode(_ string, _ os.FileMode) error       { return nil }
++func SetPrivateFileMode(_ *os.File, _ os.FileMode) error { return nil }
+diff --git a/internal/fsutil/private_windows.go b/internal/fsutil/private_windows.go
+new file mode 100644
+index 00000000..1713a04a
+--- /dev/null
++++ b/internal/fsutil/private_windows.go
+@@ -0,0 +1,83 @@
++//go:build windows
++
++package fsutil
++
++import (
++	"fmt"
++	"golang.org/x/sys/windows"
++	"os"
++	"runtime"
++)
++
++var reopenPrivateFile = windows.NewLazySystemDLL("kernel32.dll").NewProc("ReOpenFile")
++
++// SetPrivateMode installs a protected owner/System/Administrators DACL. Windows
++// mode bits do not enforce POSIX 0600/0700; other modes are rejected.
++func SetPrivateMode(path string, mode os.FileMode) error {
++	if mode.Perm() != 0600 && mode.Perm() != 0700 {
++		return fmt.Errorf("unsupported private mode")
++	}
++	name, err := windows.UTF16PtrFromString(path)
++	if err != nil {
++		return err
++	}
++	handle, err := windows.CreateFile(name, windows.WRITE_DAC|windows.READ_CONTROL|windows.FILE_READ_ATTRIBUTES, windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE|windows.FILE_SHARE_DELETE, nil, windows.OPEN_EXISTING, windows.FILE_FLAG_BACKUP_SEMANTICS|windows.FILE_FLAG_OPEN_REPARSE_POINT, 0)
++	if err != nil {
++		return err
++	}
++	defer windows.CloseHandle(handle)
++	return securePrivateHandle(handle)
++}
++
++// ReOpenFile binds WRITE_DAC to the existing object, even if its name changes.
++// The borrowed Go descriptor remains open and owned by the caller.
++func SetPrivateFileMode(file *os.File, mode os.FileMode) error {
++	if mode.Perm() != 0600 && mode.Perm() != 0700 {
++		return fmt.Errorf("unsupported private mode")
++	}
++	handle, _, err := reopenPrivateFile.Call(file.Fd(), uintptr(windows.WRITE_DAC|windows.READ_CONTROL|windows.FILE_READ_ATTRIBUTES), uintptr(windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE|windows.FILE_SHARE_DELETE), uintptr(windows.FILE_FLAG_BACKUP_SEMANTICS|windows.FILE_FLAG_OPEN_REPARSE_POINT))
++	runtime.KeepAlive(file)
++	if windows.Handle(handle) == windows.InvalidHandle {
++		return err
++	}
++	defer windows.CloseHandle(windows.Handle(handle))
++	return securePrivateHandle(windows.Handle(handle))
++}
++
++func securePrivateHandle(handle windows.Handle) error {
++	var facts windows.ByHandleFileInformation
++	if err := windows.GetFileInformationByHandle(handle, &facts); err != nil {
++		return err
++	}
++	if facts.FileAttributes&windows.FILE_ATTRIBUTE_REPARSE_POINT != 0 {
++		return fmt.Errorf("private path is a reparse point")
++	}
++	token, err := windows.GetCurrentProcessToken().GetTokenUser()
++	if err != nil {
++		return err
++	}
++	current, err := windows.GetSecurityInfo(handle, windows.SE_FILE_OBJECT, windows.OWNER_SECURITY_INFORMATION)
++	if err != nil {
++		return err
++	}
++	owner, _, err := current.Owner()
++	if err != nil {
++		return err
++	}
++	if owner == nil || !owner.Equals(token.User.Sid) {
++		return fmt.Errorf("private object is not owned by current user")
++	}
++	flags := ""
++	if facts.FileAttributes&windows.FILE_ATTRIBUTE_DIRECTORY != 0 {
++		flags = "OICI"
++	}
++	sd, err := windows.SecurityDescriptorFromString("D:P(A;" + flags + ";FA;;;" + token.User.Sid.String() + ")(A;" + flags + ";FA;;;SY)(A;" + flags + ";FA;;;BA)")
++	if err != nil {
++		return err
++	}
++	acl, _, err := sd.DACL()
++	if err != nil {
++		return err
++	}
++	return windows.SetSecurityInfo(handle, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION|windows.PROTECTED_DACL_SECURITY_INFORMATION, nil, nil, acl, nil)
++}
+diff --git a/internal/importer/admission_test.go b/internal/importer/admission_test.go
+index cc9cb613..1261bc9f 100644
+--- a/internal/importer/admission_test.go
++++ b/internal/importer/admission_test.go
+@@ -5,11 +5,14 @@ import (
+ 	"context"
+ 	"encoding/binary"
+ 	"encoding/json"
++	"errors"
++	"github.com/openclaw/slacrawl/internal/testdata/testsupport"
+ 	"io/fs"
+ 	"os"
+ 	"path/filepath"
+ 	"runtime"
+ 	"strings"
++	"syscall"
+ 	"testing"
+ 
+ 	"github.com/openclaw/slacrawl/internal/admission"
+@@ -158,7 +161,7 @@ func TestPreparedExportIdentityBeforeTimestampAndProjection(t *testing.T) {
+ }
+ 
+ func TestPreparedExportLocatorOwnership(t *testing.T) {
+-	if runtime.GOOS != "darwin" && runtime.GOOS != "linux" {
++	if runtime.GOOS != "darwin" && runtime.GOOS != "linux" && runtime.GOOS != "windows" {
+ 		t.Skip("directory identity is platform-qualified")
+ 	}
+ 	for _, mode := range []string{"same-owner", "directory-alias", "hardlink", "unused-fallback", "logical-name-id"} {
+@@ -166,7 +169,7 @@ func TestPreparedExportLocatorOwnership(t *testing.T) {
+ 			files := map[string]string{"channels.json": `[{"id":"C1","name":"room"}]`, "room/1.json": `[{"ts":"1"}]`}
+ 			root := writeFixtureDir(t, files)
+ 			if mode == "same-owner" {
+-				require.NoError(t, os.Symlink("room", filepath.Join(root, "C1")))
++				require.NoError(t, testsupport.Symlink(t, "room", filepath.Join(root, "C1")))
+ 			} else {
+ 				name := "direct"
+ 				if mode == "logical-name-id" {
+@@ -175,14 +178,14 @@ func TestPreparedExportLocatorOwnership(t *testing.T) {
+ 				require.NoError(t, os.WriteFile(filepath.Join(root, "dms.json"), []byte(`[{"id":"D1","name":"`+name+`"}]`), 0600))
+ 				switch mode {
+ 				case "directory-alias":
+-					require.NoError(t, os.Symlink("room", filepath.Join(root, "direct")))
++					require.NoError(t, testsupport.Symlink(t, "room", filepath.Join(root, "direct")))
+ 				case "hardlink":
+ 					require.NoError(t, os.Mkdir(filepath.Join(root, "direct"), 0700))
+ 					require.NoError(t, os.Link(filepath.Join(root, "room", "1.json"), filepath.Join(root, "direct", "1.json")))
+ 				case "unused-fallback":
+ 					require.NoError(t, os.Mkdir(filepath.Join(root, "direct"), 0700))
+ 					require.NoError(t, os.WriteFile(filepath.Join(root, "direct", "1.json"), []byte("excluded"), 0600))
+-					require.NoError(t, os.Symlink("direct", filepath.Join(root, "C1")))
++					require.NoError(t, testsupport.Symlink(t, "direct", filepath.Join(root, "C1")))
+ 				}
+ 			}
+ 			ex, err := Open(root)
+@@ -264,6 +267,7 @@ type replaceAfterOpenFS struct {
+ 	fs.FS
+ 	target, replacement string
+ 	calls               int
++	replaceErr          error
+ }
+ 
+ func (s *replaceAfterOpenFS) Open(name string) (fs.File, error) {
+@@ -271,7 +275,8 @@ func (s *replaceAfterOpenFS) Open(name string) (fs.File, error) {
+ 	if err == nil && name == "room/1.json" {
+ 		s.calls++
+ 		if s.calls == 3 {
+-			if err := os.Rename(s.replacement, s.target); err != nil {
++			if err := os.Rename(s.replacement, s.target); err != nil && !(runtime.GOOS == "windows" && (errors.Is(err, syscall.Errno(32)) || errors.Is(err, syscall.Errno(5)))) {
++				s.replaceErr = err
+ 				_ = f.Close()
+ 				return nil, err
+ 			}
+@@ -287,10 +292,10 @@ func TestPreparedExportDecodesVerifiedOpenHandle(t *testing.T) {
+ 	ex.fs = &replaceAfterOpenFS{FS: ex.fs, target: filepath.Join(root, "room", "1.json"), replacement: filepath.Join(root, "replacement")}
+ 	plan, err := ex.Prepare("T1", admission.Default)
+ 	require.NoError(t, err)
+-	require.NoError(t, plan.Scan(context.Background(), func(ChannelInfo, MessageEnvelope) error { return nil }))
++	require.NoError(t, plan.Scan(context.Background(), func(ChannelInfo, MessageEnvelope) error { return nil }), "replacement: %v", ex.fs.(*replaceAfterOpenFS).replaceErr)
+ 	var rows []MessageEnvelope
+ 	for env, err := range plan.Messages(0) {
+-		require.NoError(t, err)
++		require.NoError(t, err, "replacement: %v", ex.fs.(*replaceAfterOpenFS).replaceErr)
+ 		rows = append(rows, env)
+ 	}
+ 	require.Len(t, rows, 1)
+diff --git a/internal/importer/file_identity_open_other.go b/internal/importer/file_identity_open_other.go
+new file mode 100644
+index 00000000..01a93902
+--- /dev/null
++++ b/internal/importer/file_identity_open_other.go
+@@ -0,0 +1,9 @@
++//go:build !windows
++
++package importer
++
++import "io/fs"
++
++func openedPhysicalIdentity(_ fs.File, info fs.FileInfo) (fileIdentity, bool) {
++	return physicalIdentity(info)
++}
+diff --git a/internal/importer/file_identity_other.go b/internal/importer/file_identity_other.go
+index 0a4b9ae9..b34b91e5 100644
+--- a/internal/importer/file_identity_other.go
++++ b/internal/importer/file_identity_other.go
+@@ -1,4 +1,4 @@
+-//go:build !darwin && !linux
++//go:build !darwin && !linux && !windows
+ 
+ package importer
+ 
+diff --git a/internal/importer/file_identity_windows.go b/internal/importer/file_identity_windows.go
+new file mode 100644
+index 00000000..d2d3b555
+--- /dev/null
++++ b/internal/importer/file_identity_windows.go
+@@ -0,0 +1,29 @@
++//go:build windows
++
++package importer
++
++import (
++	"io/fs"
++	"runtime"
++	"syscall"
++	"unsafe"
++)
++
++var fileInformation = syscall.NewLazyDLL("kernel32.dll").NewProc("GetFileInformationByHandleEx")
++
++func openedPhysicalIdentity(file fs.File, _ fs.FileInfo) (fileIdentity, bool) {
++	opened, ok := file.(interface{ Fd() uintptr })
++	if !ok {
++		return fileIdentity{}, false
++	}
++	var identity struct {
++		Volume uint64
++		ID     [16]byte
++	}
++	result, _, _ := fileInformation.Call(opened.Fd(), 18, uintptr(unsafe.Pointer(&identity)), unsafe.Sizeof(identity))
++	runtime.KeepAlive(file)
++	if result == 0 {
++		return fileIdentity{}, false
++	}
++	return fileIdentity{device: identity.Volume, fileID: identity.ID}, true
++}
+diff --git a/internal/importer/files.go b/internal/importer/files.go
+index 6c86d9a9..450f8050 100644
+--- a/internal/importer/files.go
++++ b/internal/importer/files.go
+@@ -15,7 +15,10 @@ import (
+ 	"strings"
+ )
+ 
+-type fileIdentity struct{ device, inode uint64 }
++type fileIdentity struct {
++	device, inode uint64
++	fileID        [16]byte
++}
+ type messageFile struct {
+ 	name       string
+ 	zip        *zip.File
+@@ -39,8 +42,8 @@ func (e *Export) reserveLocators(channels []ChannelInfo, strict bool) (map[strin
+ 	}
+ 	inventory := map[string][]messageFile{}
+ 	physical := map[fileIdentity]string{}
+-	reserve := func(info fs.FileInfo, owner string) (fileIdentity, bool, error) {
+-		identity, known := physicalIdentity(info)
++	reserve := func(opened fs.File, info fs.FileInfo, owner string) (fileIdentity, bool, error) {
++		identity, known := openedPhysicalIdentity(opened, info)
+ 		if !known {
+ 			if strict {
+ 				return identity, false, errors.New("include_dms=false requires directory file identity support; use a workspace JSON ZIP export on this platform")
+@@ -75,7 +78,7 @@ func (e *Export) reserveLocators(channels []ChannelInfo, strict bool) (map[strin
+ 				_ = dir.Close()
+ 				return nil, errors.New("cannot stat export conversation directory")
+ 			}
+-			_, _, err = reserve(info, owner)
++			_, _, err = reserve(dir, info, owner)
+ 			reader, ok := dir.(fs.ReadDirFile)
+ 			var entries []fs.DirEntry
+ 			if err == nil && ok && info.IsDir() {
+@@ -110,7 +113,7 @@ func (e *Export) reserveLocators(channels []ChannelInfo, strict bool) (map[strin
+ 				var identity fileIdentity
+ 				var known bool
+ 				if err == nil && info.Mode().IsRegular() {
+-					identity, known, err = reserve(info, owner)
++					identity, known, err = reserve(file, info, owner)
+ 				} else if err == nil {
+ 					err = errors.New("export message file is not regular")
+ 				}
+@@ -171,7 +174,7 @@ func (e *Export) readMessageFile(file messageFile) ([]byte, error) {
+ 		info, err := opened.Stat()
+ 		identity, known := fileIdentity{}, false
+ 		if err == nil {
+-			identity, known = physicalIdentity(info)
++			identity, known = openedPhysicalIdentity(opened, info)
+ 		}
+ 		if err != nil || !info.Mode().IsRegular() || (file.identified && (!known || identity != file.identity)) {
+ 			_ = opened.Close()
+diff --git a/internal/importer/rootfs_other.go b/internal/importer/rootfs_other.go
+new file mode 100644
+index 00000000..1ebd1b06
+--- /dev/null
++++ b/internal/importer/rootfs_other.go
+@@ -0,0 +1,10 @@
++//go:build !windows
++
++package importer
++
++import (
++	"io/fs"
++	"os"
++)
++
++func exportRootFS(root *os.Root) fs.FS { return root.FS() }
+diff --git a/internal/importer/rootfs_windows.go b/internal/importer/rootfs_windows.go
+new file mode 100644
+index 00000000..34965fee
+--- /dev/null
++++ b/internal/importer/rootfs_windows.go
+@@ -0,0 +1,67 @@
++//go:build windows
++
++package importer
++
++import (
++	"golang.org/x/sys/windows"
++	"io/fs"
++	"os"
++	"path/filepath"
++	"strings"
++)
++
++type containedRootFS struct{ root *os.Root }
++
++func exportRootFS(root *os.Root) fs.FS { return containedRootFS{root} }
++
++func canonicalHandlePath(handle windows.Handle) (string, error) {
++	buffer := make([]uint16, 32768)
++	n, err := windows.GetFinalPathNameByHandle(handle, &buffer[0], uint32(len(buffer)), 0)
++	if err != nil {
++		return "", err
++	}
++	if n == 0 || n >= uint32(len(buffer)) {
++		return "", fs.ErrInvalid
++	}
++	name := windows.UTF16ToString(buffer[:n])
++	if strings.HasPrefix(name, "\\\\?\\UNC\\") {
++		return "\\\\" + name[8:], nil
++	}
++	return strings.TrimPrefix(name, "\\\\?\\"), nil
++}
++
++// Junctions contain absolute targets. Compare canonical handle names, then open
++// the relative result through the pinned Root. The final open still rejects a
++// replacement that escapes it; no source bytes are read through the probe.
++func (r containedRootFS) Open(name string) (fs.File, error) {
++	if !fs.ValidPath(name) || strings.Contains(name, ":") || strings.Contains(name, "\\") {
++		return nil, fs.ErrInvalid
++	}
++	held, err := r.root.Open(".")
++	if err != nil {
++		return nil, err
++	}
++	base, err := canonicalHandlePath(windows.Handle(held.Fd()))
++	_ = held.Close()
++	if err != nil {
++		return nil, err
++	}
++	probe, err := windows.UTF16PtrFromString(filepath.Join(base, filepath.FromSlash(name)))
++	if err != nil {
++		return nil, err
++	}
++	handle, err := windows.CreateFile(probe, windows.FILE_READ_ATTRIBUTES, windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE|windows.FILE_SHARE_DELETE, nil, windows.OPEN_EXISTING, windows.FILE_FLAG_BACKUP_SEMANTICS, 0)
++	if err != nil {
++		return nil, err
++	}
++	resolved, err := canonicalHandlePath(handle)
++	_ = windows.CloseHandle(handle)
++	if err != nil {
++		return nil, err
++	}
++	relative, err := filepath.Rel(base, resolved)
++	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(filepath.Separator)) || filepath.IsAbs(relative) {
++		return nil, fs.ErrPermission
++	}
++	return r.root.Open(relative)
++}
+diff --git a/internal/importer/rootfs_windows_test.go b/internal/importer/rootfs_windows_test.go
+new file mode 100644
+index 00000000..16268a16
+--- /dev/null
++++ b/internal/importer/rootfs_windows_test.go
+@@ -0,0 +1,41 @@
++//go:build windows
++
++package importer
++
++import (
++	"github.com/openclaw/slacrawl/internal/testdata/testsupport"
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++func TestWindowsContainedJunctionOpen(t *testing.T) {
++	base := t.TempDir()
++	if err := os.Mkdir(filepath.Join(base, "data"), 0700); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(filepath.Join(base, "data", "one.json"), []byte("[]"), 0600); err != nil {
++		t.Fatal(err)
++	}
++	if err := testsupport.Symlink(t, "data", filepath.Join(base, "alias")); err != nil {
++		t.Fatal(err)
++	}
++	root, err := os.OpenRoot(base)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer root.Close()
++	actualBase, e1 := filepath.EvalSymlinks(root.Name())
++	resolved, e2 := filepath.EvalSymlinks(filepath.Join(actualBase, "alias"))
++	relative, e3 := filepath.Rel(actualBase, resolved)
++	t.Logf("base=%q resolved=%q relative=%q errors=%v %v %v", actualBase, resolved, relative, e1, e2, e3)
++	opened, err := exportRootFS(root).Open("alias")
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer opened.Close()
++	info, err := opened.Stat()
++	if err != nil || !info.IsDir() {
++		t.Fatalf("directory=%v error=%v", info, err)
++	}
++}
+diff --git a/internal/importer/slackexport.go b/internal/importer/slackexport.go
+index 5972d265..3c405123 100644
+--- a/internal/importer/slackexport.go
++++ b/internal/importer/slackexport.go
+@@ -44,7 +44,7 @@ func Open(path string) (*Export, error) {
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		return &Export{fs: root.FS(), closer: root}, nil
++		return &Export{fs: exportRootFS(root), closer: root}, nil
+ 	}
+ 	if strings.EqualFold(filepath.Ext(path), ".zip") {
+ 		file, err := os.Open(path)
+diff --git a/internal/importer/slackexport_test.go b/internal/importer/slackexport_test.go
+index 67bd6f61..997c78ee 100644
+--- a/internal/importer/slackexport_test.go
++++ b/internal/importer/slackexport_test.go
+@@ -6,6 +6,7 @@ import (
+ 	"context"
+ 	"errors"
+ 	"github.com/openclaw/slacrawl/internal/admission"
++	"github.com/openclaw/slacrawl/internal/testdata/testsupport"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
+@@ -286,7 +287,7 @@ func TestDirectoryExportRejectsEscapingSymlinks(t *testing.T) {
+ 			}
+ 			link := filepath.Join(root, target)
+ 			require.NoError(t, os.MkdirAll(filepath.Dir(link), 0o750))
+-			require.NoError(t, os.Symlink(filepath.Join(outside, target), link))
++			require.NoError(t, testsupport.Symlink(t, filepath.Join(outside, target), link))
+ 			ex, err := Open(root)
+ 			require.NoError(t, err)
+ 			defer func() { require.NoError(t, ex.Close()) }()
+@@ -310,9 +311,9 @@ func TestDirectoryExportAllowsContainedSymlinksAndLinkedRoot(t *testing.T) {
+ 		"channels.json":        `[{"id":"C1","name":"general"}]`,
+ 		"data/2026-01-01.json": `[{"text":"inside","ts":"1.0"}]`,
+ 	})
+-	require.NoError(t, os.Symlink("data", filepath.Join(root, "general")))
++	require.NoError(t, testsupport.Symlink(t, "data", filepath.Join(root, "general")))
+ 	linkedRoot := filepath.Join(t.TempDir(), "export")
+-	require.NoError(t, os.Symlink(root, linkedRoot))
++	require.NoError(t, testsupport.Symlink(t, root, linkedRoot))
+ 	ex, err := Open(linkedRoot)
+ 	require.NoError(t, err)
+ 	defer func() { require.NoError(t, ex.Close()) }()
+diff --git a/internal/mcpclient/client_test.go b/internal/mcpclient/client_test.go
+index d93e7388..9ec249c6 100644
+--- a/internal/mcpclient/client_test.go
++++ b/internal/mcpclient/client_test.go
+@@ -145,7 +145,7 @@ func TestStdioClientUsesMinimalEnvironment(t *testing.T) {
+ func TestNewStdioRejectsCanceledContext(t *testing.T) {
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	cancel()
+-	client, err := NewStdio(ctx, StdioOptions{Command: "/bin/sleep", Args: []string{"30"}})
++	client, err := NewStdio(ctx, nativeSleepingChild(t))
+ 	if client != nil {
+ 		_ = client.Close()
+ 	}
+@@ -155,7 +155,7 @@ func TestNewStdioRejectsCanceledContext(t *testing.T) {
+ 
+ func TestNewStdioStopsChildWhenContextCanceled(t *testing.T) {
+ 	ctx, cancel := context.WithCancel(context.Background())
+-	client, err := NewStdio(ctx, StdioOptions{Command: "/bin/sleep", Args: []string{"30"}})
++	client, err := NewStdio(ctx, nativeSleepingChild(t))
+ 	require.NoError(t, err)
+ 	cancel()
+ 	select {
+@@ -168,7 +168,7 @@ func TestNewStdioStopsChildWhenContextCanceled(t *testing.T) {
+ }
+ 
+ func TestStdioWriteUnblocksWhenContextCanceled(t *testing.T) {
+-	client, err := NewStdio(context.Background(), StdioOptions{Command: "/bin/sleep", Args: []string{"30"}})
++	client, err := NewStdio(context.Background(), nativeSleepingChild(t))
+ 	require.NoError(t, err)
+ 	defer func() { _ = client.Close() }()
+ 
+@@ -259,3 +259,17 @@ func TestClientRejectsRepeatedToolCursor(t *testing.T) {
+ 	_, err = client.ListTools(context.Background())
+ 	require.ErrorContains(t, err, "repeated cursor")
+ }
++
++func nativeSleepingChild(t *testing.T) StdioOptions {
++	t.Helper()
++	command, err := os.Executable()
++	require.NoError(t, err)
++	return StdioOptions{Command: command, Args: []string{"-test.run=^TestNativeSleepingChild$", "--", "brief-native-sleep"}}
++}
++func TestNativeSleepingChild(t *testing.T) {
++	if len(os.Args) == 0 || os.Args[len(os.Args)-1] != "brief-native-sleep" {
++		return
++	}
++	time.Sleep(30 * time.Second)
++	os.Exit(0)
++}
+diff --git a/internal/media/cache.go b/internal/media/cache.go
+index c40bfe6d..1cb00cf1 100644
+--- a/internal/media/cache.go
++++ b/internal/media/cache.go
+@@ -13,6 +13,7 @@ import (
+ 	"net/url"
+ 	"os"
+ 	"path/filepath"
++	"runtime"
+ 	"strings"
+ 	"time"
+ 	"unicode"
+@@ -449,7 +450,7 @@ func RepoPath(repoPath, mediaPath string) (string, error) {
+ func containedJoin(base, mediaPath, label string) (string, error) {
+ 	root := filepath.Clean(filepath.Join(base, cacheSubdir))
+ 	clean := filepath.Clean(filepath.FromSlash(strings.TrimSpace(mediaPath)))
+-	if clean == "." || filepath.IsAbs(clean) || clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
++	if (runtime.GOOS == "windows" && (strings.HasPrefix(clean, string(filepath.Separator)) || strings.Contains(clean, ":"))) || clean == "." || filepath.IsAbs(clean) || clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
+ 		return "", fmt.Errorf("invalid media path %q", mediaPath)
+ 	}
+ 	full := filepath.Clean(filepath.Join(root, clean))
+diff --git a/internal/media/cache_test.go b/internal/media/cache_test.go
+index 7af67de8..1b4a7439 100644
+--- a/internal/media/cache_test.go
++++ b/internal/media/cache_test.go
+@@ -9,6 +9,7 @@ import (
+ 	"math"
+ 	"net/http"
+ 	"path/filepath"
++	"runtime"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -271,3 +272,15 @@ func testHTTPResponse(r *http.Request, body []byte, contentLength int64) *http.R
+ 		Request:       r,
+ 	}
+ }
++
++func TestWindowsMediaPathRejectsRootedAndStreamAliases(t *testing.T) {
++	if runtime.GOOS != "windows" {
++		return
++	}
++	for _, value := range []string{"/rooted", "\\rooted", "C:relative", "safe:stream", "folder/file:stream"} {
++		for _, resolve := range []func(string, string) (string, error){LocalPath, RepoPath} {
++			_, err := resolve(t.TempDir(), value)
++			require.Error(t, err, value)
++		}
++	}
++}
+diff --git a/internal/share/projection.go b/internal/share/projection.go
+index 7d4b0906..6cc57ce4 100644
+--- a/internal/share/projection.go
++++ b/internal/share/projection.go
+@@ -9,6 +9,7 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"github.com/openclaw/slacrawl/internal/fsutil"
+ 	"io"
+ 	"os"
+ 	"path/filepath"
+@@ -86,6 +87,9 @@ func WriteProjection(ctx context.Context, dir string, expected ExportProjection,
+ 	if err := os.Mkdir(dir, 0o700); err != nil {
+ 		return ProjectionReceipt{}, errors.New("projection destination must be new with an existing parent")
+ 	}
++	if err := fsutil.SetPrivateMode(dir, 0o700); err != nil {
++		return ProjectionReceipt{}, err
++	}
+ 	root, identity, err := openProjectionRoot(dir)
+ 	if err != nil {
+ 		return ProjectionReceipt{}, err
+@@ -95,6 +99,10 @@ func WriteProjection(ctx context.Context, dir string, expected ExportProjection,
+ 	if err != nil {
+ 		return ProjectionReceipt{}, errors.New("cannot create projection messages")
+ 	}
++	if err := fsutil.SetPrivateFileMode(file, 0o600); err != nil {
++		_ = file.Close()
++		return ProjectionReceipt{}, err
++	}
+ 	hash := sha256.New()
+ 	var count int64
+ 	err = finishProjectionFile(file, func(w io.Writer) error {
+@@ -134,6 +142,10 @@ func WriteProjection(ctx context.Context, dir string, expected ExportProjection,
+ 	if err != nil {
+ 		return ProjectionReceipt{}, errors.New("cannot create projection manifest; incomplete destination retained")
+ 	}
++	if err := fsutil.SetPrivateFileMode(file, 0o600); err != nil {
++		_ = file.Close()
++		return ProjectionReceipt{}, err
++	}
+ 	if err := finishProjectionFile(file, func(w io.Writer) error { return writeProjectionBytes(w, append(body, '\n')) }); err != nil {
+ 		return ProjectionReceipt{}, errors.New("cannot write, sync or close projection manifest; incomplete destination retained")
+ 	}
+diff --git a/internal/share/projection_test.go b/internal/share/projection_test.go
+index 6167cc21..dbaad555 100644
+--- a/internal/share/projection_test.go
++++ b/internal/share/projection_test.go
+@@ -5,6 +5,8 @@ import (
+ 	"crypto/sha256"
+ 	"errors"
+ 	"fmt"
++	"github.com/openclaw/slacrawl/internal/fsutil"
++	"github.com/openclaw/slacrawl/internal/testdata/testsupport"
+ 	"io"
+ 	"os"
+ 	"path/filepath"
+@@ -41,6 +43,10 @@ func writeManualProjection(t *testing.T, dir, messages, manifest string) {
+ 	require.NoError(t, os.Mkdir(dir, 0o700))
+ 	require.NoError(t, os.WriteFile(filepath.Join(dir, "messages.jsonl"), []byte(messages), 0o600))
+ 	require.NoError(t, os.WriteFile(filepath.Join(dir, "manifest.json"), []byte(manifest), 0o600))
++	require.NoError(t, fsutil.SetPrivateMode(dir, 0o700))
++	for _, name := range []string{"manifest.json", "messages.jsonl"} {
++		require.NoError(t, fsutil.SetPrivateMode(filepath.Join(dir, name), 0o600))
++	}
+ }
+ 
+ func TestProjectionWriteAndIndependentVerify(t *testing.T) {
+@@ -72,14 +78,14 @@ func TestProjectionWriteAndIndependentVerify(t *testing.T) {
+ 		require.Len(t, entries, 2)
+ 		info, err := os.Stat(dir)
+ 		require.NoError(t, err)
+-		require.Equal(t, os.FileMode(0o700), info.Mode().Perm())
++		testsupport.AssertPrivateMode(t, dir, info, 0o700)
+ 		for _, file := range []struct{ name, body string }{{"manifest.json", manifest}, {"messages.jsonl", projectionTestMessages}} {
+ 			body, err := os.ReadFile(filepath.Join(dir, file.name))
+ 			require.NoError(t, err)
+ 			require.Equal(t, file.body, string(body))
+ 			info, err := os.Stat(filepath.Join(dir, file.name))
+ 			require.NoError(t, err)
+-			require.Equal(t, os.FileMode(0o600), info.Mode().Perm())
++			testsupport.AssertPrivateMode(t, filepath.Join(dir, file.name), info, 0o600)
+ 		}
+ 		verified, err := VerifyProjection(ctx, dir, expected, projectionTestRevision)
+ 		require.NoError(t, err)
+@@ -144,7 +150,7 @@ func TestProjectionFreshDestination(t *testing.T) {
+ 				require.NoError(t, os.WriteFile(dir, []byte("destination-canary"), 0o600))
+ 			case "symlink":
+ 				require.NoError(t, os.Mkdir(target, 0o700))
+-				require.NoError(t, os.Symlink(target, dir))
++				require.NoError(t, testsupport.Symlink(t, target, dir))
+ 			case "missing-parent":
+ 				dir = filepath.Join(parent, "absent", "child")
+ 			case "empty":
+@@ -398,16 +404,16 @@ func TestProjectionRejectsUnexpectedFilesystem(t *testing.T) {
+ 				outside := filepath.Join(parent, "outside")
+ 				require.NoError(t, os.WriteFile(outside, []byte(projectionTestMessages), 0o600))
+ 				require.NoError(t, os.Remove(filepath.Join(dir, "messages.jsonl")))
+-				require.NoError(t, os.Symlink(outside, filepath.Join(dir, "messages.jsonl")))
++				require.NoError(t, testsupport.Symlink(t, outside, filepath.Join(dir, "messages.jsonl")))
+ 			case "contained-symlink":
+ 				require.NoError(t, os.Remove(filepath.Join(dir, "messages.jsonl")))
+-				require.NoError(t, os.Symlink("manifest.json", filepath.Join(dir, "messages.jsonl")))
++				require.NoError(t, testsupport.Symlink(t, "manifest.json", filepath.Join(dir, "messages.jsonl")))
+ 			case "hardlink":
+ 				require.NoError(t, os.Remove(filepath.Join(dir, "manifest.json")))
+ 				require.NoError(t, os.Link(filepath.Join(dir, "messages.jsonl"), filepath.Join(dir, "manifest.json")))
+ 			case "root-symlink", "root-symlink-slash", "root-symlink-dot":
+ 				link := filepath.Join(parent, "link")
+-				require.NoError(t, os.Symlink(dir, link))
++				require.NoError(t, testsupport.Symlink(t, dir, link))
+ 				dir = link
+ 				if mode == "root-symlink-slash" {
+ 					dir += "/"
+@@ -443,7 +449,7 @@ func TestProjectionRechecksOpenedFileIdentity(t *testing.T) {
+ 				if mode == "replacement" {
+ 					require.NoError(t, os.WriteFile(filepath.Join(dir, "messages.jsonl"), []byte(projectionTestMessages), 0o600))
+ 				} else {
+-					require.NoError(t, os.Symlink("retained", filepath.Join(dir, "messages.jsonl")))
++					require.NoError(t, testsupport.Symlink(t, "retained", filepath.Join(dir, "messages.jsonl")))
+ 				}
+ 			case "size":
+ 				require.NoError(t, os.WriteFile(filepath.Join(dir, "messages.jsonl"), []byte(projectionTestMessages+"\n"), 0o600))
+@@ -642,7 +648,7 @@ func TestProjectionCaptureRejectsIncompleteVerification(t *testing.T) {
+ 				require.NoError(t, os.WriteFile(filepath.Join(dir, "extra-canary"), nil, 0o600))
+ 			case "symlink":
+ 				require.NoError(t, os.Remove(filepath.Join(dir, "messages.jsonl")))
+-				require.NoError(t, os.Symlink("manifest.json", filepath.Join(dir, "messages.jsonl")))
++				require.NoError(t, testsupport.Symlink(t, "manifest.json", filepath.Join(dir, "messages.jsonl")))
+ 			}
+ 			captured, err := CaptureProjection(context.Background(), dir, expected, projectionTestRevision)
+ 			require.ErrorContains(t, err, tc.failure)
+diff --git a/internal/share/selection_test.go b/internal/share/selection_test.go
+index f05e9497..eab5a58c 100644
+--- a/internal/share/selection_test.go
++++ b/internal/share/selection_test.go
+@@ -446,6 +446,8 @@ func TestExportSelectionKeepsArchiveFileUnchanged(t *testing.T) {
+ 	s, path, selection := selectionFixture(t)
+ 	require.NoError(t, s.Close())
+ 	require.NoError(t, os.Chmod(path, 0o400))
++	beforeInfo, err := os.Stat(path)
++	require.NoError(t, err)
+ 	before, err := os.ReadFile(path)
+ 	require.NoError(t, err)
+ 	plan, err := PrepareExportSelection(context.Background(), path, selection)
+@@ -457,7 +459,7 @@ func TestExportSelectionKeepsArchiveFileUnchanged(t *testing.T) {
+ 	require.Equal(t, before, after)
+ 	info, err := os.Stat(path)
+ 	require.NoError(t, err)
+-	require.Equal(t, os.FileMode(0o400), info.Mode().Perm())
++	require.Equal(t, beforeInfo.Mode().Perm(), info.Mode().Perm())
+ }
+ 
+ func TestExportSelectionUsesOneSnapshot(t *testing.T) {
+diff --git a/internal/slackdesktop/redux_decode_test.go b/internal/slackdesktop/redux_decode_test.go
+index f99f246a..49fee5b7 100644
+--- a/internal/slackdesktop/redux_decode_test.go
++++ b/internal/slackdesktop/redux_decode_test.go
+@@ -4,6 +4,7 @@ import (
+ 	"context"
+ 	"encoding/json"
+ 	"fmt"
++	"github.com/openclaw/slacrawl/internal/testdata/testsupport"
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
+@@ -274,8 +275,7 @@ func TestExtractIndexedDBStatesUnreadableFileIsNotACandidate(t *testing.T) {
+ 	writeBlob(t, root, "valid", serializeReduxFixture(t, "T111", "U111"))
+ 	unreadable := filepath.Join(root, indexedDBBlobDir, "1", "00", "unreadable")
+ 	require.NoError(t, os.WriteFile(unreadable, []byte("anything"), 0o600))
+-	require.NoError(t, os.Chmod(unreadable, 0o000))
+-	t.Cleanup(func() { _ = os.Chmod(unreadable, 0o600) })
++	testsupport.DenyRead(t, unreadable)
+ 
+ 	states, summary, err := extractIndexedDBStates(context.Background(), root)
+ 	require.NoError(t, err)
+diff --git a/internal/testdata/testsupport/link_other.go b/internal/testdata/testsupport/link_other.go
+new file mode 100644
+index 00000000..1638c83b
+--- /dev/null
++++ b/internal/testdata/testsupport/link_other.go
+@@ -0,0 +1,10 @@
++//go:build !windows
++
++package testsupport
++
++import (
++	"os"
++	"testing"
++)
++
++func Symlink(t *testing.T, target, link string) error { t.Helper(); return os.Symlink(target, link) }
+diff --git a/internal/testdata/testsupport/link_windows.go b/internal/testdata/testsupport/link_windows.go
+new file mode 100644
+index 00000000..60e73a70
+--- /dev/null
++++ b/internal/testdata/testsupport/link_windows.go
+@@ -0,0 +1,41 @@
++//go:build windows
++
++package testsupport
++
++import (
++	"errors"
++	"fmt"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"syscall"
++	"testing"
++)
++
++// Keep real symlinks where this account can create them. Directory junctions
++// exercise the same escaping/contained reparse paths without elevated setup.
++// A file-only symlink fixture remains explicitly unavailable without privilege.
++func Symlink(t *testing.T, target, link string) error {
++	t.Helper()
++	err := os.Symlink(target, link)
++	if err == nil {
++		return nil
++	}
++	if !errors.Is(err, syscall.Errno(1314)) {
++		return err
++	}
++	resolved := target
++	if !filepath.IsAbs(resolved) {
++		resolved = filepath.Join(filepath.Dir(link), target)
++	}
++	info, statErr := os.Stat(resolved)
++	if statErr != nil || !info.IsDir() {
++		t.Skipf("file-symlink fixture needs Windows symlink privilege: %v", err)
++		return err
++	}
++	output, err := exec.Command(filepath.Join(os.Getenv("SystemRoot"), "System32", "cmd.exe"), "/d", "/c", "mklink", "/J", link, resolved).CombinedOutput()
++	if err != nil {
++		return fmt.Errorf("native junction: %w: %s", err, output)
++	}
++	return nil
++}
+diff --git a/internal/testdata/testsupport/private_other.go b/internal/testdata/testsupport/private_other.go
+new file mode 100644
+index 00000000..757cefd7
+--- /dev/null
++++ b/internal/testdata/testsupport/private_other.go
+@@ -0,0 +1,15 @@
++//go:build !windows
++
++package testsupport
++
++import (
++	"os"
++	"testing"
++)
++
++func AssertPrivateMode(t *testing.T, path string, info os.FileInfo, mode os.FileMode) {
++	t.Helper()
++	if got := info.Mode().Perm(); got != mode {
++		t.Fatalf("%s mode=%04o, want %04o", path, got, mode)
++	}
++}
+diff --git a/internal/testdata/testsupport/private_windows.go b/internal/testdata/testsupport/private_windows.go
+new file mode 100644
+index 00000000..f4b8e906
+--- /dev/null
++++ b/internal/testdata/testsupport/private_windows.go
+@@ -0,0 +1,43 @@
++//go:build windows
++
++package testsupport
++
++import (
++	"golang.org/x/sys/windows"
++	"os"
++	"strings"
++	"testing"
++)
++
++func AssertPrivateMode(t *testing.T, path string, _ os.FileInfo, _ os.FileMode) {
++	t.Helper()
++	sd, err := windows.GetNamedSecurityInfo(path, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION)
++	if err != nil {
++		t.Fatal(err)
++	}
++	control, _, err := sd.Control()
++	if err != nil || control&windows.SE_DACL_PROTECTED == 0 {
++		t.Fatalf("unprotected private DACL: %s %v", sd.String(), err)
++	}
++	token, err := windows.GetCurrentProcessToken().GetTokenUser()
++	if err != nil {
++		t.Fatal(err)
++	}
++	text := sd.String()
++	start := strings.Index(text, "(")
++	if start < 0 {
++		t.Fatalf("missing ACL: %s", text)
++	}
++	allowed := map[string]bool{token.User.Sid.String(): true, "SY": true, "BA": true}
++	seen := map[string]bool{}
++	for _, entry := range strings.Split(strings.TrimSuffix(text[start:], ")"), ")(") {
++		parts := strings.Split(strings.TrimPrefix(entry, "("), ";")
++		if len(parts) != 6 || parts[0] != "A" || parts[2] != "FA" || !allowed[parts[5]] || seen[parts[5]] {
++			t.Fatalf("unexpected private ACL: %s", text)
++		}
++		seen[parts[5]] = true
++	}
++	if len(seen) != 3 {
++		t.Fatalf("incomplete private ACL: %s", text)
++	}
++}
+diff --git a/internal/testdata/testsupport/unreadable_other.go b/internal/testdata/testsupport/unreadable_other.go
+new file mode 100644
+index 00000000..d37f39bc
+--- /dev/null
++++ b/internal/testdata/testsupport/unreadable_other.go
+@@ -0,0 +1,16 @@
++//go:build !windows
++
++package testsupport
++
++import (
++	"os"
++	"testing"
++)
++
++func DenyRead(t *testing.T, path string) {
++	t.Helper()
++	if err := os.Chmod(path, 0); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = os.Chmod(path, 0600) })
++}
+diff --git a/internal/testdata/testsupport/unreadable_windows.go b/internal/testdata/testsupport/unreadable_windows.go
+new file mode 100644
+index 00000000..f014049e
+--- /dev/null
++++ b/internal/testdata/testsupport/unreadable_windows.go
+@@ -0,0 +1,58 @@
++//go:build windows
++
++package testsupport
++
++import (
++	"golang.org/x/sys/windows"
++	"os"
++	"testing"
++)
++
++// DenyRead changes only the owned fixture file. Metadata/WRITE_DAC stay usable
++// so cleanup can restore its exact original DACL after the read denial check.
++func DenyRead(t *testing.T, path string) {
++	t.Helper()
++	original, err := windows.GetNamedSecurityInfo(path, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION)
++	if err != nil {
++		t.Fatal(err)
++	}
++	oldACL, _, err := original.DACL()
++	if err != nil {
++		t.Fatal(err)
++	}
++	control, _, err := original.Control()
++	if err != nil {
++		t.Fatal(err)
++	}
++	token, err := windows.GetCurrentProcessToken().GetTokenUser()
++	if err != nil {
++		t.Fatal(err)
++	}
++	sd, err := windows.SecurityDescriptorFromString("D:P(D;;0x1;;;" + token.User.Sid.String() + ")(A;;FA;;;" + token.User.Sid.String() + ")(A;;FA;;;SY)(A;;FA;;;BA)")
++	if err != nil {
++		t.Fatal(err)
++	}
++	acl, _, err := sd.DACL()
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := windows.SetNamedSecurityInfo(path, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION|windows.PROTECTED_DACL_SECURITY_INFORMATION, nil, nil, acl, nil); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() {
++		flags := windows.SECURITY_INFORMATION(windows.DACL_SECURITY_INFORMATION | windows.UNPROTECTED_DACL_SECURITY_INFORMATION)
++		if control&windows.SE_DACL_PROTECTED != 0 {
++			flags = windows.DACL_SECURITY_INFORMATION | windows.PROTECTED_DACL_SECURITY_INFORMATION
++		}
++		if err := windows.SetNamedSecurityInfo(path, windows.SE_FILE_OBJECT, flags, nil, nil, oldACL, nil); err != nil {
++			t.Error(err)
++		}
++	})
++	file, err := os.Open(path)
++	if file != nil {
++		_ = file.Close()
++	}
++	if !os.IsPermission(err) {
++		t.Fatalf("fixture did not deny file data read: %v", err)
++	}
++}

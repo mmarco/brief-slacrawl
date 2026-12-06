@@ -1,0 +1,81 @@
+version: 2
+
+project_name: slacrawl
+
+builds:
+  - id: slacrawl
+    main: ./cmd/slacrawl
+    binary: "{{ .Os }}_{{ .Arch }}/slacrawl"
+    no_unique_dist_dir: true
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/openclaw/slacrawl/internal/cli.version={{ .Version }}
+    hooks:
+      post:
+        - cmd: ./scripts/codesign-goreleaser-binary.sh "{{ .Path }}" "{{ .Target }}" "{{ .Version }}"
+          output: true
+
+archives:
+  - id: bundles
+    ids:
+      - slacrawl
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    strip_binary_directory: true
+    files:
+      - README.md
+      - LICENSE
+      - config.example.toml
+      - SPEC.md
+
+checksum:
+  name_template: "sha256sums.txt"
+  algorithm: sha256
+
+release:
+  draft: true
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - "^Merge pull request"
+      - "^Merge branch"
+
+nfpms:
+  - id: linux-packages
+    ids:
+      - slacrawl
+    package_name: slacrawl
+    file_name_template: '{{ replace .ConventionalFileName "~" "-" }}'
+    homepage: https://github.com/openclaw/slacrawl
+    maintainer: Vincent Koc <vincent@vincentkoc.com>
+    description: Go-based CLI for mirroring Slack workspace data into local SQLite.
+    license: MIT
+    formats:
+      - deb
+      - rpm
+    bindir: /usr/lib/slacrawl
+    section: utils
+    priority: optional
+    contents:
+      - src: "/usr/lib/slacrawl/{{ .Os }}_{{ .Arch }}/slacrawl"
+        dst: /usr/bin/slacrawl
+        type: symlink
+      - src: ./README.md
+        dst: /usr/share/doc/slacrawl/README.md
+      - src: ./LICENSE
+        dst: /usr/share/doc/slacrawl/LICENSE
+      - src: ./config.example.toml
+        dst: /usr/share/doc/slacrawl/config.example.toml

@@ -1,0 +1,121 @@
+# Contributing to slacrawl
+
+Thanks for contributing. This project is still early, so the main goal is to keep changes small, testable, and aligned with the current product contract in [`SPEC.md`](./SPEC.md).
+
+## Before You Start
+
+- Read [`SPEC.md`](./SPEC.md) before changing behavior or CLI surfaces.
+- Open an issue first for larger changes, new commands, or scope changes.
+- Keep secrets and real Slack workspace data out of git, screenshots, fixtures, and examples.
+
+## Local Setup
+
+Requirements:
+
+- Go `1.27.0+`
+- SQLite with FTS5 support
+
+The module selects Go `1.27.1` as its preferred build toolchain, matching CI and the container build. Go's automatic toolchain selection downloads it when needed; the supported minimum remains `1.27.0`.
+
+Build and test:
+
+```bash
+make build
+make check
+```
+
+`make check` includes the race detector and workflow syntax validation. CI runs
+the race-enabled suite on Linux with Go 1.27.1 and the regular suite on macOS
+with the minimum Go 1.27.0, with Node.js 26.10.0 available for Desktop decoding tests.
+Both platforms run the same `make smoke` CLI checks. Dependency updates wait at
+least two days after release; Dependabot uses the same cooldown.
+
+Run the CLI locally:
+
+```bash
+go run ./cmd/slacrawl --help
+```
+
+## Development Workflow
+
+1. Create a dedicated worktree and branch with `gwt new <branch>`.
+2. Keep the branch focused on one change or one small related set of changes.
+3. Update docs when behavior, flags, config, or scope changes.
+4. Run tests before opening a pull request.
+5. Re-read your diff for accidental secret exposure, noisy refactors, or unrelated edits.
+
+## Pull Requests
+
+- Use `gh` for pull request operations.
+- Prefer opening draft PRs first.
+- Link related issues with `Fixes: <issue>` when applicable.
+- Explain the user-visible behavior change and any important tradeoffs.
+- Add or update tests for behavior changes and regressions.
+- Keep PRs reviewable. Smaller is better.
+
+## Releases
+
+GoReleaser snapshot builds stay credential-free and cross-platform:
+
+```bash
+make snapshot
+```
+
+Official releases run through the manual **Release (unified)** GitHub Actions
+workflow, a thin caller of `openclaw/release-workflows`' reusable Go CLI
+pipeline. The shared workflow owns the annotated version tag, builds the
+GoReleaser matrix and Linux packages, signs and notarizes the macOS binaries as
+OpenClaw Foundation Team ID `FWJYW4S8P8`, publishes only independently verified
+bytes, updates the `slacrawl` formula in `openclaw/homebrew-tap`, verifies the
+formula's archive checksums, and opens the next `Unreleased` changelog PR.
+Homebrew handoff uses the repository's `HOMEBREW_TAP_TOKEN` secret and must
+succeed before the release workflow completes.
+
+```bash
+gh workflow run release-unified.yml --repo openclaw/slacrawl -f version=X.Y.Z
+```
+
+`make release` and `scripts/release.sh` fail closed and point to that workflow.
+Local commands never create release tags, sign, notarize, or publish. Use
+`make snapshot` for credential-free packaging; `make release-snapshot` remains
+a compatibility alias.
+
+The renamed **Release Validation (legacy, manual only)** workflow remains a
+non-publishing diagnostic; it never creates tags or releases.
+Cloudsmith APT and RPM publication remain separate manual workflows. They
+download their `.deb` and `.rpm` inputs directly from the unified pipeline's
+published GitHub Release assets.
+
+Release credentials live only in organization-approved GitHub Actions secrets.
+Never place signing or App Store Connect credentials in the repository, local
+release configuration, or developer environment.
+
+## Coding Guidelines
+
+- Prefer Go stdlib and small, stable dependencies.
+- Use explicit structs and straightforward control flow.
+- Preserve the local-first model. Do not introduce remote storage requirements for core usage.
+- Surface partial-coverage states explicitly in `doctor`, `status`, or command output instead of hiding them.
+- Add comments only when the reason for Slack-specific behavior is not obvious from the code.
+
+## Documentation
+
+- Keep [`README.md`](./README.md), [`SPEC.md`](./SPEC.md), and examples in sync with the implementation.
+- Do not document features as supported until they are actually implemented.
+- When changing config keys or defaults, update [`config.example.toml`](./config.example.toml).
+
+## Testing Expectations
+
+- Run `make check` before opening a PR.
+- Add targeted tests when changing parsing, normalization, config loading, store behavior, or CLI output.
+- If a known failing test blocks your branch, call that out clearly in the PR description.
+
+## Reporting Bugs
+
+When filing an issue, include:
+
+- what you ran
+- what you expected
+- what happened instead
+- relevant config snippets with secrets removed
+- platform details such as OS, Go version, and whether Slack Desktop discovery was involved

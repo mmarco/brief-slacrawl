@@ -1,0 +1,1832 @@
+{
+  "repository": "mmarco/slacrawl",
+  "revision": "c375da3b112c363926398d50ce485e506c829632",
+  "tree": "b9a2a453a371d83588369f59b182b04358f7b8e4",
+  "truncated": false,
+  "files": [
+    {
+      "path": ".agents/skills/crabbox/SKILL.md",
+      "sha": "483d83166499fb53043377e7dfa7f996abd421e8",
+      "size": 32051,
+      "mode": "100644"
+    },
+    {
+      "path": ".agents/skills/slacrawl/SKILL.md",
+      "sha": "64788d1febdc3e44dc73d34ebf6a872a0ce52759",
+      "size": 1872,
+      "mode": "100644"
+    },
+    {
+      "path": ".crabbox.yaml",
+      "sha": "97bb2648864a924aa49302ab4364fa1a1d32e37d",
+      "size": 814,
+      "mode": "100644"
+    },
+    {
+      "path": ".dockerignore",
+      "sha": "66282f3115a5f5e90317c461814267fbceb05bd5",
+      "size": 76,
+      "mode": "100644"
+    },
+    {
+      "path": ".editorconfig",
+      "sha": "383e82af0a1cad57216c0f9e93128e26c6d65271",
+      "size": 179,
+      "mode": "100644"
+    },
+    {
+      "path": ".gitattributes",
+      "sha": "7bde2fbbe3e97fe700dcb7c039264e49691c9fa9",
+      "size": 102,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/actionlint.yaml",
+      "sha": "67d6a80565c39a2c2a06ee65c00dae9c188bcb19",
+      "size": 74,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "sha": "307a73b6b55a0888a7f6929b78f6041caea027da",
+      "size": 2305,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/brief-release.yml",
+      "sha": "df78fbb04e43a03446d0c3508c3d8a7ce61fc3f3",
+      "size": 996,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha": "480d4867f72ef37ff0c173ca12384feac7eab9a8",
+      "size": 2795,
+      "mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "sha": "dab944a2b5b9925c13357cf90689d1113843155b",
+      "size": 114,
+      "mode": "100644"
+    },
+    {
+      "path": ".golangci.yml",
+      "sha": "cdd0c046c095b2001fb0b39c643fce05da48d409",
+      "size": 654,
+      "mode": "100644"
+    },
+    {
+      "path": ".goreleaser.yml",
+      "sha": "bc3627510804db1da1175684b3a35b70da64f8c9",
+      "size": 1865,
+      "mode": "100644"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "sha": "ecc604880266527c4ac9b52b68a2acd7b8e1a6ad",
+      "size": 477,
+      "mode": "100644"
+    },
+    {
+      "path": "BRIEF.md",
+      "sha": "2656af5758543cd5be554f9e47a22a4595eeb53d",
+      "size": 20603,
+      "mode": "100644"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha": "af3f488738be288590ae40582192740f93af206d",
+      "size": 34984,
+      "mode": "100644"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha": "3e9085163b9e60a7e097dcbc12966c3c72aa8fdb",
+      "size": 3230,
+      "mode": "100644"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "cb26ce279da78d35bcbc957e390a5651d28c0f7c",
+      "size": 4841,
+      "mode": "100644"
+    },
+    {
+      "path": "Dockerfile",
+      "sha": "d4d5f457f8bfbb1dee9d45beb8a66141ec53ac4c",
+      "size": 853,
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "a7cb85a0d651801a2d601d0b31cbbc8b417dff76",
+      "size": 1068,
+      "mode": "100644"
+    },
+    {
+      "path": "Makefile",
+      "sha": "faba6891ac9aeabe78aa6fc02f94713b96c69067",
+      "size": 4938,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "sha": "ad8468d6e0f87bffd2bcd81e8aca7b3ebc75e731",
+      "size": 9128,
+      "mode": "100644"
+    },
+    {
+      "path": "SPEC.md",
+      "sha": "9bf3e2a858653d64c355b6be42253e4572a5f003",
+      "size": 59848,
+      "mode": "100644"
+    },
+    {
+      "path": "cmd/slacrawl/main.go",
+      "sha": "0893bff08f88ecdd0dadfdb9923195e4b889b202",
+      "size": 811,
+      "mode": "100644"
+    },
+    {
+      "path": "config.example.toml",
+      "sha": "14445dd34be1ad3ca2f5579c9f30bede8a27daca",
+      "size": 3299,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/commands.md",
+      "sha": "169704a63bb691529c921a293148e6b547ba2368",
+      "size": 14597,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/configuration.md",
+      "sha": "4030b2ea6f1773cc8f77d754e06facfd27916c45",
+      "size": 69634,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/desktop-mode.md",
+      "sha": "0b06edb3f659274b663fe3b2d0a5e41b8c28dce8",
+      "size": 9404,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/git-archive-sharing.md",
+      "sha": "0990cdd1ed27d0b10ce0dc6114b7bef151b56814",
+      "size": 10316,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/retention.md",
+      "sha": "a76bd6f35e7caebc7ccaea8bfe4a7341ebc6c74c",
+      "size": 4453,
+      "mode": "100644"
+    },
+    {
+      "path": "go.mod",
+      "sha": "29d23708e3745223f93979fd71c07ba06473db8c",
+      "size": 1977,
+      "mode": "100644"
+    },
+    {
+      "path": "go.sum",
+      "sha": "1b41f527ac133f348c288d5bd339768528ec2bfe",
+      "size": 12236,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/admission/policy.go",
+      "sha": "cf623f48414187be0d8bc0d1c1bdd3b5cb4668c4",
+      "size": 1378,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/admission/policy_test.go",
+      "sha": "0b09c2912e10ce18fcc22fccb81aab5f3f1fb24a",
+      "size": 2050,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/api.go",
+      "sha": "da39ac0b0c33b1cb737269eeb236a21ea6b0308d",
+      "size": 3742,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/boot.go",
+      "sha": "2089944c2561429d9b6357d048186082330bfba1",
+      "size": 8664,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/command.go",
+      "sha": "d8c1ebef8672c9bcfcc7a6cabc006f488ef391cd",
+      "size": 16366,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/command_test.go",
+      "sha": "6ee9dfe58f4fe8fabb20211147b0ed4f0d822e48",
+      "size": 13569,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/conversation_error_test.go",
+      "sha": "ed8178fe793796e4902d544dcab65c8b72ec848c",
+      "size": 15795,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/counts.go",
+      "sha": "62ee3faa8514d28bfc8bc56df091ab601f064502",
+      "size": 4422,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/counts_test.go",
+      "sha": "d19f81512b54914fa76f81bc2983968a74a46b27",
+      "size": 3192,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/erase.go",
+      "sha": "805bad5335738c598d3c9acf5a8da63ebbcebb1b",
+      "size": 5446,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/erase_test.go",
+      "sha": "2dc2eb8496a801776d010c11435285ff3706857a",
+      "size": 17613,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/files.go",
+      "sha": "edd219ecc61e07b0a3ca38f44640ca515da45ebc",
+      "size": 3068,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/schema.go",
+      "sha": "6018086174b517386ab33ed3238014b66f9219cd",
+      "size": 5584,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/send.go",
+      "sha": "ee7870e7a7f4e59cb1bd1a228299f4e5a2238d51",
+      "size": 12560,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/send_status.go",
+      "sha": "c69d66d4eb8b3bbfdb9c01b3cb5b18271ae87698",
+      "size": 5950,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/send_status_test.go",
+      "sha": "e265454f5e73231f1af0af3a7263f1a660d5b5f0",
+      "size": 6875,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/send_test.go",
+      "sha": "370481de2515468df2f5f1db3ac1796db9f6ec91",
+      "size": 11757,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/suggest.go",
+      "sha": "21ca68558034452cbd5b67898f9789e1f51ecd02",
+      "size": 2885,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/sweep.go",
+      "sha": "b0d975d4a2787a413c662e5d8c95807f95c6f071",
+      "size": 7523,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/sync_heartbeat_test.go",
+      "sha": "199c04465aaf0ceefef6ca9b640b18bc83f69edc",
+      "size": 8251,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/threads.go",
+      "sha": "ad545aa3f738426f79f44f14771a8ab5a60994b8",
+      "size": 4336,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/threads_test.go",
+      "sha": "41fa7ccd7f9beb5015942baede7f8c54acf762b4",
+      "size": 14990,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/transport.go",
+      "sha": "2ddaf2bc63517a953087bbed0062086abe5e6a97",
+      "size": 8187,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/transport_test.go",
+      "sha": "76c28208428222f8889a54ee911d65fad68b7b52",
+      "size": 6862,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/yield.go",
+      "sha": "152107f5b325c4b4c2917a2c8eab093b60572104",
+      "size": 306,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/brief/yield_test.go",
+      "sha": "1e337bbf5f1e05998f6b452a1ac71aa45c33d6f8",
+      "size": 2853,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/analytics.go",
+      "sha": "0fb3dc777ddaa629058b2972bb7e12b7182b9b7a",
+      "size": 4426,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/analytics_test.go",
+      "sha": "b2f87f17103ca6115b2f44303d99dcca083d0e9f",
+      "size": 10013,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_admission_test.go",
+      "sha": "7bd7596a7313601ab21c9fae0f8a8ebd10d0b37c",
+      "size": 3447,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_completeness_test.go",
+      "sha": "e637364e8c4fd9bc31c64b6846181ce0c862ee6d",
+      "size": 15273,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_history_doctor_test.go",
+      "sha": "4cc41840e888c386d431de4ebe53b5d07b154175",
+      "size": 10172,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_message_key_test.go",
+      "sha": "45ce4978f1e5ab4309ddbe29a1cd4c95be50fb77",
+      "size": 16277,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_retained_threads_test.go",
+      "sha": "0ad143516d6dc7dfd44fc9abb582112790c3be09",
+      "size": 11219,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_thread_coverage_test.go",
+      "sha": "5395e2a3d71ab1ec81352305ccaebfd60f07ee50",
+      "size": 5418,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_user_doctor_test.go",
+      "sha": "522e014204cd79149d8e1e43f2e9e673eb22dfd1",
+      "size": 9113,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/api_user_primary_test.go",
+      "sha": "a89215b41af5d66b554dd19d3f5fdc798462fad4",
+      "size": 26111,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/app.go",
+      "sha": "8d0e5b20f25cb5bcbc67a3133e46b6a4cd18a214",
+      "size": 5972,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/app_test.go",
+      "sha": "2f5698b6ffcb87d7b8a32c32f4dd871ca68a1235",
+      "size": 54648,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/completion.go",
+      "sha": "ab22a81013e67c34c5f4e2cd68e6f9b85601583c",
+      "size": 16249,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/control.go",
+      "sha": "07b7c589475eead510e387578c9cd5ec9b89a255",
+      "size": 2372,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/control_test.go",
+      "sha": "0ddb01cfe5b378048d03341d0da551402b4f9f73",
+      "size": 3873,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/desktop_admission_test.go",
+      "sha": "6f6f7ed3707ce6c015bc1de8357458297e77028b",
+      "size": 14840,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/desktop_drafts_test.go",
+      "sha": "7f56e2c78f878144b5422dd3db4ba7aac127b4a2",
+      "size": 7011,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/doctor_probe_test.go",
+      "sha": "45b439b21d2e0fbc5794643b2f0288dc52c2b6ea",
+      "size": 11430,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/export.go",
+      "sha": "d3464bdb0778bc477b7335fdf534c21bc9f5b06c",
+      "size": 8808,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/export_test.go",
+      "sha": "a3c70f5eda26d86f9e65b40fde6143f11295a336",
+      "size": 18613,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/files.go",
+      "sha": "ba5bdbf77fca31c0e40b4d6e9c53e3759c083ed2",
+      "size": 9118,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/flags.go",
+      "sha": "27b86f5a1d4a6d1e3c1c1092ef15cf5167b1bbc4",
+      "size": 4965,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/health.go",
+      "sha": "3dccbd2e2a9bc4111258fe6c38a03d56a286b618",
+      "size": 17080,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/import.go",
+      "sha": "d01079e01d4f48f08333df45255fb4640e17a690",
+      "size": 17926,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/import_admission_test.go",
+      "sha": "9a01055865dc9380a436ccf0df143e9a72ee6fb7",
+      "size": 8303,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/import_preparation_test.go",
+      "sha": "d079f983b764c5e0a093f30cfc6722d0e15b1227",
+      "size": 34374,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/import_slackdump_test.go",
+      "sha": "d5a05597c18615cacb4e23646b407dfd64c87852",
+      "size": 8705,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/import_test.go",
+      "sha": "1d309f5bcf4fe50fffae5b43663d983da200376f",
+      "size": 6962,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/mcp_admission_test.go",
+      "sha": "504340db22ce25738827be826a2911f80e182511",
+      "size": 8271,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/mcp_coverage_test.go",
+      "sha": "ee7ee3613ef6acb83b1e3ebf9842dfa5f6e74672",
+      "size": 11458,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/mcp_diagnostics_test.go",
+      "sha": "2f94063edf0a9c8723f17e20a7869fcbf2d6097b",
+      "size": 7189,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/mcp_history_checkpoints_test.go",
+      "sha": "d17eab1e2ccd1252a39bca6ecffb05e1e3951218",
+      "size": 34246,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/mcp_retained_threads_test.go",
+      "sha": "0c49f0940ffb724e7106b6de1ad6002d58ce120a",
+      "size": 19616,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/mcp_thread_batch_test.go",
+      "sha": "81e880a12f8fe2fe6f3eb23ba45f464ce22ca912",
+      "size": 12085,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/mcp_thread_reconciliation_test.go",
+      "sha": "672b519c2547b08a676637aae40c3a03dc1debf7",
+      "size": 20842,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/provider_admission_test.go",
+      "sha": "3344112b8c4185e052f6f84276ce4aa0c9015008",
+      "size": 10356,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/purge.go",
+      "sha": "70d034604e03bc04cd8242e36d21e70af3e51201",
+      "size": 11334,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/purge_test.go",
+      "sha": "c9656f43800891cb5d6ac798d1f113d7937f3daa",
+      "size": 20123,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/query.go",
+      "sha": "0fbf28e985c801f955fc83a8f1404c84734138cd",
+      "size": 8519,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/releasecheck.go",
+      "sha": "7cc1b7c4a11df2796a39f6619299aa4b5ded420a",
+      "size": 1686,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/render.go",
+      "sha": "1dfe74d6d83a26268af3f2b87ed16007a11b89ae",
+      "size": 19242,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/render_health.go",
+      "sha": "4696b021482a2e67ff2b9d152be243db308f94ac",
+      "size": 11020,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/render_messages.go",
+      "sha": "a9629a5e4ba55a6bd1f3ca518036607811d2871c",
+      "size": 1979,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/render_reports.go",
+      "sha": "76ac0e48133b5b969d43e06b2187f0f0db09ad44",
+      "size": 7983,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/render_test.go",
+      "sha": "0eb2deea8bc23cfa0c2579edd507d2a227f959ea",
+      "size": 3080,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/reports.go",
+      "sha": "9d0f570ad1942878ffa8032621e90b5c62db522e",
+      "size": 3121,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/share.go",
+      "sha": "5096641865c83d3daf2597056c70fb5ee971560e",
+      "size": 8067,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/share_admission_routes_test.go",
+      "sha": "a9cb5da53b91bdb5d1d01c1fa4df94dcb10f6820",
+      "size": 9145,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/share_admission_test.go",
+      "sha": "67dc6f69d47a459f681cd2c068ce67c93322f5ef",
+      "size": 11246,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/share_export_admission_test.go",
+      "sha": "44a570d6a3afd81cfb210789fec227359eee8c3e",
+      "size": 9256,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/store.go",
+      "sha": "d571ecb32af24ac683153e7f0b3decba13b7eb71",
+      "size": 2777,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/sync.go",
+      "sha": "4d09b540a0fcdb7aa94d5487644ff9b9fc1c1bfc",
+      "size": 10269,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/tail_admission_test.go",
+      "sha": "50f352b68ac0fc064c6c986e3bbbc5eb80c9c103",
+      "size": 10032,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/thread_work_test.go",
+      "sha": "a3aafa3eaf794dd13e1e4bd95f00096578aed7e8",
+      "size": 8072,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/tui.go",
+      "sha": "513a1530b8257d3cba8e6a60a464d2dee0fe3dfc",
+      "size": 7518,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/cli/validation_test.go",
+      "sha": "9bd30788fa9773a194a3dc22de299bcd4e6e9624",
+      "size": 1960,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/config/config.go",
+      "sha": "dde6be7f7f550d0f5f79db5b5382146d7805e4d3",
+      "size": 15826,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/config/config_permissions_unix_test.go",
+      "sha": "34b7c56a623ead874a5305e307fbb0555819af19",
+      "size": 3739,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/config/config_test.go",
+      "sha": "fea287d74a2f788e18911b3d5317a95e5d0b5507",
+      "size": 10582,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/admission.go",
+      "sha": "e04d8c49d4c17495105b57b098ea97f6d1d409f3",
+      "size": 7977,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/admission_test.go",
+      "sha": "cc9cb613896cf8f7ca09792f3007767cc91685ee",
+      "size": 15549,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/file_identity_other.go",
+      "sha": "0a4b9ae9dad17ac05e2d4c2a993eccd07880b521",
+      "size": 153,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/file_identity_unix.go",
+      "sha": "71cdb59126a3ad10bcd513d8c8b3e239690ec30f",
+      "size": 307,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/files.go",
+      "sha": "6c86d9a940a086be270229629009c4e47c4ce22c",
+      "size": 7090,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/json.go",
+      "sha": "8cd70c78015e927c595bee50b0ac0dbdd942d15c",
+      "size": 1462,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/slackexport.go",
+      "sha": "5972d265517b3cca1d1812b65bd3bb3693e6dedc",
+      "size": 5640,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/slackexport_test.go",
+      "sha": "67bd6f615c6455516f88db4c7fccf61a6e734bb9",
+      "size": 10417,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/zip.go",
+      "sha": "cf00d3af8efb76e8e22f4e1b2f00bced6ae04786",
+      "size": 3400,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/importer/zip_test.go",
+      "sha": "cc4d8151e94f637d0c73bfe294d32faa07e57ee3",
+      "size": 8027,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/mcpclient/auth_redirect_test.go",
+      "sha": "d174a440fefcd2ca543fdb481500102f756eedfe",
+      "size": 4409,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/mcpclient/client.go",
+      "sha": "ee25345de45816ad81cc1b3a01aa39db6ea4223c",
+      "size": 8626,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/mcpclient/client_test.go",
+      "sha": "d93e738823462a302cd6fa524d871a26d4771523",
+      "size": 9023,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/mcpclient/diagnostics_test.go",
+      "sha": "c7ec680b099df1fd59ca756ac3d7cf7d337aa379",
+      "size": 8235,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/mcpclient/protocol.go",
+      "sha": "dba0c510cc1e9b7a2b1a9499e70f87ea41b0e3b8",
+      "size": 1500,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/mcpclient/stdio.go",
+      "sha": "5e48b298aebf5773c24623f8c8a9b0774442b0ac",
+      "size": 8232,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/cache.go",
+      "sha": "c40bfe6d0eb49f0b29a9143b4a265073415801f5",
+      "size": 12997,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/cache_test.go",
+      "sha": "7af67de8627dfc033ee57f1f89873727e3566057",
+      "size": 8677,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/list.go",
+      "sha": "8aa621bec6e9704f9133f6c13c70a6679cbf96b4",
+      "size": 1076,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/list_test.go",
+      "sha": "64558d1c0c7724851fd55c4a499ffa58e71f82b4",
+      "size": 930,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/lock.go",
+      "sha": "cf14bf734a4cfbd3c929aca8c58977b55cc8c693",
+      "size": 640,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/lock_test.go",
+      "sha": "58ce7a2c09977f3be68fce179c3addcb23cb1a60",
+      "size": 1005,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/lock_unix.go",
+      "sha": "fec6daef30b7460a2e07c7feee3e98e16d27cb7a",
+      "size": 590,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/lock_windows.go",
+      "sha": "233be82e3a35cf9f577c727a8ec0c26468ec4e3c",
+      "size": 749,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/remove.go",
+      "sha": "fa53a37ab5ed13175b17d3690db90a9dc1b7b687",
+      "size": 3110,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/media/remove_test.go",
+      "sha": "bc8da63cefcf7bcd29aaade369c06d128b7de0a2",
+      "size": 2838,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/provider/admission_test.go",
+      "sha": "98a28d6a34d714759860ca724c28e039a343d041",
+      "size": 4408,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/provider/provider.go",
+      "sha": "ff26f0140813d49d0c91a2dd40380055bcd37a38",
+      "size": 23418,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/provider/provider_test.go",
+      "sha": "8621b074acd8733c5ffc9aa121a95a08244f1404",
+      "size": 15065,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/boundaries_test.go",
+      "sha": "6427282433f31421ea715979c52e25ae024a171c",
+      "size": 3509,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/digest.go",
+      "sha": "d30b02878e314895a5178190eed883413d558a56",
+      "size": 8195,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/digest_test.go",
+      "sha": "6aaa6f3f926398bf48c5ee2f9256c6008ce2039b",
+      "size": 8481,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/quiet.go",
+      "sha": "8f728c1239422cd44155058e8a318985c10a7ae2",
+      "size": 3751,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/quiet_test.go",
+      "sha": "95aacab8b4d6ab969d3a230bdceb6675273d7848",
+      "size": 2006,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/report.go",
+      "sha": "44d858f4d55690fb026c9df2ca4be8413ae30f8c",
+      "size": 6308,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/report_test.go",
+      "sha": "ed51cd40988d07b77cd3b82383525e8e7e75a773",
+      "size": 2778,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/trends.go",
+      "sha": "d9560995dea81ee1a352fe51627a63ef0b5bb07a",
+      "size": 6085,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/trends_test.go",
+      "sha": "fad481c480cc8ea89e64bcf84670b2a2009d1883",
+      "size": 3556,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/report/window.go",
+      "sha": "897c23f831d9e2f9df49f541c5a11976a8e02f7d",
+      "size": 1037,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/search/normalize.go",
+      "sha": "cbb8e0f03a37faa0b4a22931bbeadd4b2e8c03bd",
+      "size": 20162,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/search/normalize_test.go",
+      "sha": "70f90463ce2a88c9b41706850aa3ef538120604d",
+      "size": 10971,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/admission_test.go",
+      "sha": "d54faa07c14084f0fd9536872010587c783b802a",
+      "size": 9534,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/mcp_history_test.go",
+      "sha": "1913a62c774f7e5b62a1932ffd820b38652245df",
+      "size": 4192,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/media.go",
+      "sha": "69552f4baf29938e960743bf7ad6a1a1f0fdbc97",
+      "size": 10795,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/merge.go",
+      "sha": "fe703e2a1d8843b79df790e6f7c60d5d00be0d41",
+      "size": 8466,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/projection.go",
+      "sha": "7d4b0906af6992756fd571def2af62d2e701e44e",
+      "size": 19859,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/projection_test.go",
+      "sha": "6167cc21fd6981c4a9c006b1edf61b9d1a41cf05",
+      "size": 29185,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/selection.go",
+      "sha": "c388f592ee707891f0bafd17f361b379a80232b1",
+      "size": 17870,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/selection_test.go",
+      "sha": "f05e94972d56a44a7fb4f2327aeb70bacd2c04ad",
+      "size": 24802,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/share.go",
+      "sha": "27aadd3272d6717994d0c6f4535659ad45f62105",
+      "size": 20916,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/share_test.go",
+      "sha": "7f6f3a65a652f9b53feddbbdd06d7878d8fb76e0",
+      "size": 70434,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/tables.go",
+      "sha": "19691b480ec4ada28fed7a39f36bb35142082202",
+      "size": 16325,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/share/thread_work_test.go",
+      "sha": "819003c48cdabb9ed915aea9b51baff87dbaecec",
+      "size": 3038,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/admission.go",
+      "sha": "062e86f017dc142bd25ad131bf4a29107a2facf4",
+      "size": 2273,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/admission_test.go",
+      "sha": "c506b86c3e592aecbfe850d3343281c5be0fd55a",
+      "size": 14684,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/api.go",
+      "sha": "92c3598f59b94100bab80a04719b2f0772cd8e69",
+      "size": 11447,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/api_test.go",
+      "sha": "1cf0c737139d74a8eb9cf9ce425b9cba4cbf1d86",
+      "size": 88946,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/brief_named.go",
+      "sha": "4f8913c8386dfc0bf2a16a6cb3fca34c0f53c3f4",
+      "size": 20660,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/cancellation_test.go",
+      "sha": "ff19bec87702f8e3f184d4ddce599f91a6c4f1cd",
+      "size": 3956,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/collision_coverage_test.go",
+      "sha": "2c0594c6f1e4d4c11128d37b1e50b3eda6c49ab2",
+      "size": 20703,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/completeness_test.go",
+      "sha": "72b99c2207a4717acd34cf25f5b44ffb0725a49b",
+      "size": 70284,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/convert.go",
+      "sha": "30e419b42c400ad70abfef2bb4eb86d0a8464f32",
+      "size": 3998,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/coverage_publication_test.go",
+      "sha": "afe13b60ef71011d6730bb22b61384ca39955b82",
+      "size": 3922,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/coverage_test.go",
+      "sha": "2c5b8abfce1120bb991cd5265ae768c702e58366",
+      "size": 16415,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/diagnostic_contract_regression_test.go",
+      "sha": "87cf92394f252c92b96eeb050eee3e5eb2e60f30",
+      "size": 3426,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/diagnostics_test.go",
+      "sha": "18792bb64e6fe4788041307165c1ed9dcd860599",
+      "size": 8486,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/dms.go",
+      "sha": "8d63c82ceda56a85ffb5c87f40490b9aab47b35f",
+      "size": 2408,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/dms_test.go",
+      "sha": "f6c520317996176075cf92ce1864be1b815e3c30",
+      "size": 5857,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/doctor_probe_test.go",
+      "sha": "95a4eaf3fc47bb5f8f191d572e4e6ec58c7ce9d7",
+      "size": 9156,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/error_codes_test.go",
+      "sha": "1c2a1ffdca6803198c92a36a7e5093c43eb5c001",
+      "size": 5442,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/full_skip_cleanup_test.go",
+      "sha": "a87232d328923a70928ea001596e78b4ef1bb90a",
+      "size": 21198,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/history.go",
+      "sha": "5ce7c3d7f11b7015501e007ef51a7048134a0bf4",
+      "size": 28495,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/history_attempt_test.go",
+      "sha": "e6a027d4f1e20c1f5b2dbf3019b671f219103380",
+      "size": 19524,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/message_key_test.go",
+      "sha": "94f95b52a100af64507befcac1097bbc0ecb6021",
+      "size": 11497,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/ownership_contract_regression_test.go",
+      "sha": "e0b4370eecf300f014ce4180e66bb141c3709b3b",
+      "size": 4103,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/requests.go",
+      "sha": "d09b9e1cba73e395b0448265ef182f09d4320077",
+      "size": 13994,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/response_contract_regression_test.go",
+      "sha": "ec4677ee92bb462014dd62a9700e8dca2b7b8006",
+      "size": 4329,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/retained_threads_test.go",
+      "sha": "daac64274f90388d66bcb6353df85646ebb14648",
+      "size": 59540,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/retained_unavailable_test.go",
+      "sha": "8726b250d0e6ee3206bf8b51cd0cdf9064256f6a",
+      "size": 6288,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/tail.go",
+      "sha": "20ea096ccb00520dfda4370b55830f1b2422d4f5",
+      "size": 7340,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/tail_admission.go",
+      "sha": "a70e8aa5aeaca051e2e850ec55a6baecb37f8260",
+      "size": 3528,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/tail_admission_test.go",
+      "sha": "2cd6a70cfedc825eb36202faeec5d360d9672267",
+      "size": 18671,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/user_primary_test.go",
+      "sha": "768f858113195e00114ee7a77ea25ccd790c7728",
+      "size": 12793,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackapi/workspace_identity_test.go",
+      "sha": "abd583933f90ad3b324d92fc419a9415820a7c5d",
+      "size": 15426,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/admission.go",
+      "sha": "33e232ec0349562b5551a215aa5f2ff1ad368e8e",
+      "size": 12576,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/admission_test.go",
+      "sha": "839501b0601a052b004cb9a8ed8ad97d432e907b",
+      "size": 27797,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/desktop.go",
+      "sha": "a39cedcd7d4bf5e3827f504c7d28532668c1476f",
+      "size": 14484,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/desktop_test.go",
+      "sha": "8f7034321d8963c8bb2e4a6a52af33488f1e9803",
+      "size": 48918,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/filter.go",
+      "sha": "bacb90d9a01e4a476540c635f954cc087bb49b53",
+      "size": 4998,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/localstorage.go",
+      "sha": "1ced569caa091cf8a7a7051b84df9a6220f57c40",
+      "size": 8626,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/models.go",
+      "sha": "bb35da3302a74817c219cb64c79d8ca4f1f8eb4e",
+      "size": 6596,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/priority_test.go",
+      "sha": "30358d3980be9c71a0b2c1872a110a6b5869ff75",
+      "size": 2677,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/redux.go",
+      "sha": "ebcd324a80d04d54fef395456d37f5548f43e1d3",
+      "size": 21338,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/redux_decode_test.go",
+      "sha": "f99f246a41e5e7b46db9d29556ad3bd6689c46e1",
+      "size": 16005,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/redux_decoder.js",
+      "sha": "bc914905d51cc6a74c863cb34efbc9feb7ad4f7c",
+      "size": 7103,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/retention_test.go",
+      "sha": "7b4a9270d79c85ba67091931ebef0286d657b23d",
+      "size": 10107,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackdesktop/snapshot.go",
+      "sha": "96e977386bbe525ed55081d33341edb304b0750e",
+      "size": 4817,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/adapter_test.go",
+      "sha": "b019237e0037d531b0145455f2b0a8d430522d7b",
+      "size": 25136,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/admission.go",
+      "sha": "087839be6e597eafa8e98ccd97a05e678c6f09ff",
+      "size": 7664,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/admission_test.go",
+      "sha": "8ae8de9841a952c0fd31f36ee6d60905360285de",
+      "size": 38397,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/auth_boundary_test.go",
+      "sha": "773c64c8caad2e26412de7f16f2239ca7f7539bd",
+      "size": 3362,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/channel_evidence_test.go",
+      "sha": "64453ec4c2ca42c751dcb7bfd2b8db10dfafa0ce",
+      "size": 17242,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/client.go",
+      "sha": "cfa4a5aee568d4845976b6f6a87bf2f367a78872",
+      "size": 16618,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/collection_test.go",
+      "sha": "80f42fb68ca821c11a61f891eabc92584af0a312",
+      "size": 9898,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/coverage_test.go",
+      "sha": "ecd5f06030d66095ded82246e0ea54069425d3d7",
+      "size": 15621,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/diagnostics_test.go",
+      "sha": "bb26ac07b99eae02b03c214807e5c8d4389b433b",
+      "size": 5976,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/history_ownership_test.go",
+      "sha": "5041ff959734810495e45d2c25a38c0e0fb68e22",
+      "size": 7042,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/history_work_test.go",
+      "sha": "f239400e07fef8ac50d4b386936923ea6c252487",
+      "size": 9594,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/ownership_contract_regression_test.go",
+      "sha": "2102adcf00ef7ceb6b5bede1d9337ff0139e7d92",
+      "size": 2910,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/parse.go",
+      "sha": "88434d963d9a9bef78f27200fee0f6c7aa124101",
+      "size": 12459,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/parse_test.go",
+      "sha": "9c10e3a500502307428e3b14c77440c313b32051",
+      "size": 1271,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/reference.go",
+      "sha": "e124ccac9bf7de69616f6407d1ba6a1ade564b9e",
+      "size": 10838,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/scoped_reply_test.go",
+      "sha": "8003599b722c624070eb4a82a85a1b799cea1c0c",
+      "size": 9170,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/scoped_retained_test.go",
+      "sha": "9377a030a6b8dbb924888e57e36befd97884e7fc",
+      "size": 2318,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/sync.go",
+      "sha": "faf0ef739e35b6a0948fc57bab14a127eb539ecb",
+      "size": 15547,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/slackmcp/thread_work_test.go",
+      "sha": "49a6e96f217b7bb202801ba96ddcbc4b3f64cd1b",
+      "size": 22575,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/api_history.go",
+      "sha": "423d82ff38c9146d00b92a6cf6f33741ebaf2ddf",
+      "size": 10987,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/api_history_status_test.go",
+      "sha": "51462bfd6dfdc09e25a4d5460274a89f382ee599",
+      "size": 14817,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/api_history_test.go",
+      "sha": "ce8b6b329087231325f130149b1e4e916f5c6a26",
+      "size": 16667,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/api_thread_coverage.go",
+      "sha": "48282197dffa0e438a6340aa26b228c2ff9c75a5",
+      "size": 2315,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/api_thread_coverage_test.go",
+      "sha": "b6b7ce0e670a81d15046283ab7cec99feee7d332",
+      "size": 11954,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/batch.go",
+      "sha": "43f1c1db94396eba340d6bfc60630cb0e3d33960",
+      "size": 13285,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/batch_test.go",
+      "sha": "7bb886beaa02e972be03571a5eef313fe1f32dfb",
+      "size": 20850,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/brief_erase.go",
+      "sha": "6f937cb429594e841c2e73aee0de409619095988",
+      "size": 8201,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/brief_erase_test.go",
+      "sha": "73ec71b78330216b5c6ebbbb9dd032e59742eba5",
+      "size": 5762,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/brief_users.go",
+      "sha": "9f31461e05bb69e845131ff09864a81ef178b1e6",
+      "size": 2084,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/channel_metadata_test.go",
+      "sha": "5d2feba513bae7c27abccce428d25dae66cedb4f",
+      "size": 1590,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/files.go",
+      "sha": "b559585494177732efa9eb9d10af7867847f4b39",
+      "size": 3873,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/indexes.go",
+      "sha": "26fa05db0c8e7d4e9c6a1e397f682f90c101a7bc",
+      "size": 5615,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/mcp_history.go",
+      "sha": "17f3a2909928debb2f2a108ebdb07bb4ce2cd43d",
+      "size": 9365,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/mcp_history_test.go",
+      "sha": "fabc05150d3f1d4b9ad66fc0ea9e043b9bb7f28e",
+      "size": 11566,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/mcp_history_write_test.go",
+      "sha": "f15387b0a9edc4b10f00e7a6547bfedd1c96d4da",
+      "size": 15381,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/mcp_scoped_thread_test.go",
+      "sha": "e0e3f281a2da03b06926a9f65d50ea2388d603bd",
+      "size": 8932,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/messages.go",
+      "sha": "37a76d06c93a415163f325656e92b0b9ce28ee72",
+      "size": 22037,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/models.go",
+      "sha": "0ef15b318eb3903327061a7770e7de9cb2ba7ae4",
+      "size": 9557,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/purge.go",
+      "sha": "e7238d6a26c6dbe36039c8ab9225b63ba11a2b57",
+      "size": 23974,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/purge_test.go",
+      "sha": "4c8701f468e4f41498fead712daaa94dfa1e231b",
+      "size": 35739,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/queries.go",
+      "sha": "1603eb472963fcd317743ad1ca1ec583dd51490a",
+      "size": 16644,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/schema.go",
+      "sha": "4b206a65ffd75297e6be4ad6cdae2b5615ef7a09",
+      "size": 19774,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/sql.go",
+      "sha": "787eaebc901d2109ecd28a0c660e5a9039a189e1",
+      "size": 4974,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/sql_test.go",
+      "sha": "446d081289ad521394adbba7fb9653c770d1aa45",
+      "size": 5009,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/sqlc/queries.sql",
+      "sha": "dc1a2f574e56824b08158820d88ccb6f0e44f1c6",
+      "size": 15077,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/sqlc/schema.sql",
+      "sha": "38cfe8b70b54ef8c9ce3d310fb58db928c4b8624",
+      "size": 4543,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/state.go",
+      "sha": "d999a90470973f05b0722e0a675607cb4ee647ed",
+      "size": 8586,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/store.go",
+      "sha": "d0f26f200039684e3b56d7b97da35c8b4ad86e74",
+      "size": 12277,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/store_test.go",
+      "sha": "48a0f1faa4badbb30c5076f7f9a8c7903f0b9cda",
+      "size": 54262,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/storedb/db.go",
+      "sha": "e2fb046aba88d7a23d0154c05aa7a00e226f2e73",
+      "size": 600,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/storedb/models.go",
+      "sha": "c3b7f17b5a9d6c87d98fcf71a2ea8f69ece8d7d3",
+      "size": 5612,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/storedb/queries.sql.go",
+      "sha": "8f90c089b77a104b72369850e19b741621907acd",
+      "size": 50380,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/thread_reconcile_test.go",
+      "sha": "0380bc4fe18dea4768944cfcdf43fc85744af591",
+      "size": 7009,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/thread_work.go",
+      "sha": "108d02dd7e016c6e9d581f413b63ac947abf2f7f",
+      "size": 17803,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/store/thread_work_test.go",
+      "sha": "b1ec4bdaf373cd73644e85055507e66577a6fca1",
+      "size": 44368,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/syncer/syncer.go",
+      "sha": "a07a97776545a47a8f84bb8185577c9773a0a491",
+      "size": 5079,
+      "mode": "100644"
+    },
+    {
+      "path": "internal/syncer/syncer_test.go",
+      "sha": "57a2112dab57df0b924bfe1c07cc803f22e0e06e",
+      "size": 1473,
+      "mode": "100644"
+    },
+    {
+      "path": "screenshot.png",
+      "sha": "2751cfeff52dd602759c34007f43c596e644b967",
+      "size": 26891,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/brief-release.sh",
+      "sha": "1d881993bfc25908ed2effb4c134c08dc8bd1aba",
+      "size": 836,
+      "mode": "100755"
+    },
+    {
+      "path": "scripts/codesign-goreleaser-binary.sh",
+      "sha": "9e627100d984a5176af41cef2fb31ebe22cfe89f",
+      "size": 1936,
+      "mode": "100755"
+    },
+    {
+      "path": "scripts/release.sh",
+      "sha": "7bc4a16aa8bd2cebcc92289308df9f4a0c7530be",
+      "size": 274,
+      "mode": "100755"
+    },
+    {
+      "path": "scripts/validate-local.sh",
+      "sha": "42ab8fa2060459149ba83da2a17f94de97b83f58",
+      "size": 1511,
+      "mode": "100755"
+    },
+    {
+      "path": "scripts/verify-macos-release.sh",
+      "sha": "b28f40b980a6fd013724fa5736d2e8f7462dae4e",
+      "size": 2457,
+      "mode": "100755"
+    },
+    {
+      "path": "sqlc.yaml",
+      "sha": "a6154d840adef839716d292adf430eec93af9c30",
+      "size": 268,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/desktop/root-state.json",
+      "sha": "0efd76c58c9c2b3a5921dd902c00a37358dcb5eb",
+      "size": 446,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export.zip",
+      "sha": "aee221c05a6fc084512839df84614d520e3a5155",
+      "size": 5393,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/DDIRECT/2025-12-31.json",
+      "sha": "96248aee8d0e3e115dcdfb80cd6eb5a2cc7a07f8",
+      "size": 630,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/channels.json",
+      "sha": "e5023eb08355a9f4f48c5e8846457cf9af663d05",
+      "size": 1734,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/dms.json",
+      "sha": "88eb83e12359869737b4f396d9b38a8445ffef86",
+      "size": 102,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/groups.json",
+      "sha": "bd53d3e04fbb2599829375e5605292c19449686b",
+      "size": 868,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/legacy/2025-12-31.json",
+      "sha": "fbef2a45e6cf6c5648e015ff59992c309cc92b55",
+      "size": 634,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/modern/2025-12-31.json",
+      "sha": "0eeedc6a34c77810d2c18d03113336915f05fc84",
+      "size": 634,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/mpims.json",
+      "sha": "6e09a382223e44eb42390a0e417b5967a440c084",
+      "size": 866,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/multi/2025-12-31.json",
+      "sha": "a812d75750b2907c1e782e8bba75dbaf3f88f6bd",
+      "size": 631,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/public/2025-12-31.json",
+      "sha": "077d3eb241fa87d91b1b57a4ad68e219af254cb4",
+      "size": 1720,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/public/2026-01-01.json",
+      "sha": "995465817d7efd2d219fc1273385c7c312703b64",
+      "size": 1310,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/chunks/export/users.json",
+      "sha": "cb4d63cb51aba93a308c4e32a4fd7e03e2d52008",
+      "size": 2351,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export.zip",
+      "sha": "f2f5b2bfd3626d765ef0d4b9ff01e65ccb891b4a",
+      "size": 5392,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/DDIRECT/2025-12-31.json",
+      "sha": "96248aee8d0e3e115dcdfb80cd6eb5a2cc7a07f8",
+      "size": 630,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/channels.json",
+      "sha": "e5023eb08355a9f4f48c5e8846457cf9af663d05",
+      "size": 1734,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/dms.json",
+      "sha": "88eb83e12359869737b4f396d9b38a8445ffef86",
+      "size": 102,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/groups.json",
+      "sha": "bd53d3e04fbb2599829375e5605292c19449686b",
+      "size": 868,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/legacy/2025-12-31.json",
+      "sha": "fbef2a45e6cf6c5648e015ff59992c309cc92b55",
+      "size": 634,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/modern/2025-12-31.json",
+      "sha": "0eeedc6a34c77810d2c18d03113336915f05fc84",
+      "size": 634,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/mpims.json",
+      "sha": "6e09a382223e44eb42390a0e417b5967a440c084",
+      "size": 866,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/multi/2025-12-31.json",
+      "sha": "a812d75750b2907c1e782e8bba75dbaf3f88f6bd",
+      "size": 631,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/public/2025-12-31.json",
+      "sha": "aee6ae955e1757d93e778526b518839dca0034ca",
+      "size": 1646,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/public/2026-01-01.json",
+      "sha": "995465817d7efd2d219fc1273385c7c312703b64",
+      "size": 1310,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/database/export/users.json",
+      "sha": "cb4d63cb51aba93a308c4e32a4fd7e03e2d52008",
+      "size": 2351,
+      "mode": "100644"
+    },
+    {
+      "path": "testdata/slackdump/f7319928/provenance.json",
+      "sha": "33ee1ba13e5060d8a111e7f6cf71e56ceb880aa1",
+      "size": 7589,
+      "mode": "100644"
+    }
+  ]
+}

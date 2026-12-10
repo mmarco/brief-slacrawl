@@ -1,6 +1,8 @@
 # slacrawl for Brief
 
-This repository contains the version of the Slack CLI that [Brief](https://github.com/mmarco/brief) uses. The [Brief helper lock](https://github.com/mmarco/brief/blob/main/slacrawl.lock.json) pins a separate release for each platform. From a Brief checkout, run `npm run install:slacrawl` to download and verify the helper automatically. For a manual download, use the commands for your platform in an empty directory. Both releases are public.
+Brief 1.110 connects to Slack through the Slack web app in a Brief-owned Chrome profile. To connect an account, open Settings in Brief and choose Slack. [Current setup guide](https://mmarco.github.io/brief/platform-setup.html)
+
+This repository preserves the helper releases used by older versions of Brief. For those checkouts, consult the [public 1.102 helper lock](https://github.com/mmarco/brief/blob/804da98bd52f035ae81677506c9c61c11e779aab/slacrawl.lock.json). The commands below download and verify the historical releases.
 
 ## macOS
 
@@ -36,7 +38,7 @@ foreach ($file in $files) {
 
 ## Source and build records
 
-| Platform | Source used by Brief | Build records |
+| Platform | Source used by the historical package | Build records |
 | --- | --- | --- |
 | macOS | [Source tree](macos/source/) at `08151e63aff1fa496d1d1d15394377aae14c942d` | [Helper lock and release checksum](macos/provenance/) |
 | Windows ARM64 | [Patched source tree](windows-arm64/source/) based on `c375da3b112c363926398d50ce485e506c829632` | [Base source manifest, patch and build lock](windows-arm64/provenance/) · [Rebuild instructions](windows-arm64/provenance/REPRODUCE-windows-arm64.md) |
